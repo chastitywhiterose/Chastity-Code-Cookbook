@@ -334,3 +334,47 @@ I want you to think about why the new loop prints the character array backwards.
 
 # Chapter 2: Reusing Code with Functions
 
+In chapter 1, I showed how we can use a char pointer to index an array of characters, which is commonly referred to as a string. Pointers are one of the strengths of the C language and it is why I have chosen to introduce the concept at the beginning of this book.
+
+Besides having pointers to data types such as: char, short, int, long
+
+It is also possible to have pointers to other functions. The following example introduces a function called putstring that contains all the code that used to be in the main function. It allows us to call the function multiple times with different strings. Take a look at it below.
+
+```
+/*include the standard input output library*/
+#include <stdio.h>
+
+int putstring(const char *s)
+{
+ int count=0;              /*used to count how many bytes will be written*/
+ const char *p=s;          /*pointer used to find terminating zero of string*/
+ while(*p){p++;}           /*loop until zero found and immediately exit*/
+ count=p-s;                /*count is the difference of pointers p and s*/
+ fwrite(s,1,count,stdout); /*https://cppreference.com/w/c/io/fwrite.html*/
+ return count;             /*return how many bytes were written*/
+}
+
+int (*putstr)(const char *)=putstring;
+
+int main(int argc, char *argv[])
+{
+ putstring("Hello World!\n");
+ putstring("The putstring function can print any string!\n");
+ putstr("putstr is a pointer to putstring.\n");
+ putstr("Which makes it shorter name to call the same function!\n");
+ return 0;
+}
+```
+
+Notice that calling the putstr function is the same as calling putstring by its full name. Pointers work that way and allow us to use the original object by a different name. 
+
+But you might wonder, why didn't I just call the function putstr to begin with and drop the longer name? For such a small sample, I didn't need to use a function pointer, but there have been other programs where I did it for efficiency. For example, a function might have two versions: debug and release. The debug function might print extra data and write to the standard error handle, but the release version might print less information or nothing at all.
+
+Using a function pointer allows us to reassign a function name to different functions arbitrarily, however there is a limit to this madness. The function pointer must still have the same prototype. In the last example, both putstring and putstr have the same return type of int and both take one argument which is a const char *.
+
+Writing functions and calling them can save space and make programs smaller if your functions are written well. To teach you this effectively, I will be introducing two new functions which both make use of putstring. Look at this next example.
+
+```
+```
+
+
