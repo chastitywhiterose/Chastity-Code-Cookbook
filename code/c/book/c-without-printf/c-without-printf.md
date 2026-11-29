@@ -331,3 +331,6 @@ dlroW olleH
 ```
 
 I want you to think about why the new loop prints the character array backwards. It is okay if you don't understand it completely right now, but it will become more clear later when I teach you about conditional statements and comparisons.
+
+# Chapter 2: Reusing Code with Functions
+
