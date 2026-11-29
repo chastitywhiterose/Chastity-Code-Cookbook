@@ -754,11 +754,12 @@ We assign a char pointer named s which points to the rightmost question mark.
 
 Because i is 1987 we have to extract the digits from it in some way. This is where division is used. First, we get the remainder of division by ten because radix is currently 10.
 
-
+```
 *s=i%radix; /*get remainder of division by ten*/
 i/=radix;   /*divide i by ten*/
 if(*s<10)
 {*s+='0';}  /*convert digits 0 to 9 to the ASCII character for that digit. Literally this adds forty-eight*/
+```
 
 By repeating this process, the i value will reach zero eventually and the array will be filled with digits.
 
@@ -766,8 +767,41 @@ array=???? i=1987 =the beginning
 array=???7 i=198
 array=??87 i=19
 array=?987 i=1
-array=1987 i=0
+array=1987 i=0    =the ending
 
 The process works for any base, but it simplified only to handle decimal numbers in the example I just used. The intstr function handles this process for any base from two to thirty-six. When digits are higher than 9, capital letters of the alphabet are used. This is digits work in higher bases. At base 36 we would even need to use the letter Z.
 
-My intstr function also has a second loop which 
+My intstr function also has a double condition which keeps it going even if i is already 0 until the minimum number of digits are extracted.
+
+## Why do it the hard way?
+
+I admit that a function like intstr is a bit complex for beginners to handle. In fact you are probably angry at me for showing you such complex math at the beginning of a book, but the difference between me and other authors on the C programming language is that they will usually not cover this topic at all. They expect you to use printf to display your numbers all the time.
+
+The purpose is showing what a programmer has to do in order for the standard library to even have the ability to print numbers. Obviously, someone had to write the printf function and its format specifiers of %o, %d and %X, but you know what it can't do? It can't print things in base 2. My function can print integers in base 2 to 36 but printf can only do base 8, 10, and 16.
+
+But the larger reason I am teaching this is because when an operating system is first written, there is no standard library. Unless the programmer knows how to convert by repeated division and storing the digits as characters, they can't print integers. If they can't print integers, they can't know what the value of any of their variables are and it becomes impossible to fix bugs.
+
+But despite the time I spend explaining the basics of the intstr function, I was secretly doing something else that you might now have noticed. I was building a hierarchy and a dependency chain of functions. Look at the source of the putint function:
+
+```
+void putint(unsigned int i)
+{
+ putstr(intstr(i));
+}
+```
+
+The putint function is extremly simple. It first converts the integer variable passed to intstr into a string. Because intstr returns a char pointer, then passing a number get transformed into usable input.
+
+This means that:
+
+```
+putstr(intstr(1987));
+```
+
+Becomes:
+
+```
+putstr("1987");
+```
+
+This trick allows us to print numbers with the putstr function even though it was only decided to print character array strings.
