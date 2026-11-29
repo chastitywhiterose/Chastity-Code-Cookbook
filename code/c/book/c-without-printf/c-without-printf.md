@@ -804,4 +804,6 @@ Becomes:
 putstr("1987");
 ```
 
-This trick allows us to print numbers with the putstr function even though it was only decided to print character array strings.
+This trick allows us to print numbers with the putstr function even though it was only decided to print character array strings. By changing the radix or int_width variables, we can choose any radix and the minimum number of digits we want displayed.
+
+And with the ability to print any string or number, our output library is already created using 3 functions: putstr, intstr, and putint. Obviously, things are getting a little complex and it is time to take a step back for a greater understanding of loops and conditionals. But because each program will require the use of the functions already introduced, it was mandatory to include them first, even if you probably don't fully understand them.
