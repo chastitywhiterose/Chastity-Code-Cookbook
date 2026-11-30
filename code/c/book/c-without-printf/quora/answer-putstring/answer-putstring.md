@@ -1,3 +1,5 @@
+# Answer to writing text without printf in C language.
+
 Writing strings of text without using the printf function happens to be one of the things I specialize in. The following is my usual approach to it with a function I have written that makes use of fwrite. This is not the only way but it is the way that makes use of pointer arithmetic and the fact that strings are zero terminated in C.
 
 
@@ -24,3 +26,9 @@ int main(int argc, char *argv[])
  return 0;
 }
 ```
+
+As it turns out, Quora does not support markdown but the key combination of Ctrl+Shift+K while selecting text makes it into a code block so I can have a properly formatted answer.
+
+I posted this answer here:
+
+<https://www.quora.com/How-can-I-write-without-the-use-of-printf-in-C-language/answer/Chastity-Rose-4>
