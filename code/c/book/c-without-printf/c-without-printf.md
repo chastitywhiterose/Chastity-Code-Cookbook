@@ -790,7 +790,7 @@ void putint(unsigned int i)
 }
 ```
 
-The putint function is extremly simple. It first converts the integer variable passed to intstr into a string. Because intstr returns a char pointer, then passing a number get transformed into usable input.
+The putint function is extremely simple. It first converts the integer variable passed to intstr into a string. Because intstr returns a char pointer, then passing a number get transformed into usable input.
 
 This means that:
 
