@@ -1,3 +1,8 @@
+email about: Chastity’s Code Cookbook
+sent to: editors@nostarch.com
+
+I own a copy of a No Starch Press book titled: "The Rust Programming Language. You seem like a high quality publisher and so I wanted to submit information about a book I have written that could perhaps do with improvement or wider distribution.
+
 - **Summary of Your Book.** Describe your book.
 
 My book is a general introduction to computer programming which mostly focuses on the C language but also contains examples of Assembly, Bash, JavaScript, HTML, Markdown, and even Scalable Vector graphics. More importantly, Free Software and/or Open Source is a large part of what is recommended and promoted.
