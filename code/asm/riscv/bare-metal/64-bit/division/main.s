@@ -131,6 +131,7 @@ slli a0,a0,1 #left shift a0 (dividend) once
 blt a6,a1,toosmall #branch if a6 is less than a1
 #otherwise a6 is greater than or equal to a1
 sub a6,a6,a1 #subtract a1 from a6
+addi a5,a5,1 #add 1 to quotient
 toosmall:
 
 slli a7,a7,1 #left shift a7 once
