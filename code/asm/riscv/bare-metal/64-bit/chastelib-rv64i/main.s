@@ -269,12 +269,11 @@ mv s0,a0
 mv t0,a1
 ld ra, -8(sp)
 
-#original instructions only available with m extension
+#original remu and divu instructions only available with m extension
 #remu t0, s0, t2  #t0=remainder of the previous division
 #divu s0, s0, t2  #s0=s0/t2 (divide s0 by the radix value in t2)
 
 li t5, 10        #load t5 with 10 because RISC-V does not allow constants for branches
-
 blt t0, t5, decimal_digit
 bge t0, t5, hexadecimal_digit
 
@@ -372,6 +371,32 @@ mv a0,a5
 mv a1,a6
 ret
 
+###############################################################################
+# Fake software multiply function to multiply a0 register by a1 register      #
+# This function uses only addition, bitwise AND, and left and right bitshifts #
+###############################################################################
+
+fakemul:
+mv a2,a0
+mv a3,a1
+mv a0,zero
+
+fakemul_loop:
+beq a3, zero, fakemul_end
+
+andi a4,a3,1 #a4=a3&1 (get the low bit)
+beq a4,zero,lowbit_0
+lowbit_1:
+add a0,a0,a2
+lowbit_0:
+
+slli a2,a2,1 #shift left logical once
+srli a3,a3,1 #shift right logical once
+j fakemul_loop
+
+fakemul_end:
+ret
+
 # strint takes the string at address pointed to by s0 register
 # and then loads the s0 register with an integer equivalent value
 # the a0 register is returned with the number of errors that happened
@@ -444,7 +469,17 @@ process_char:
 
 blt t2, t0, strint_end_error #if this value is above or equal to radix, it is too high despite being a valid digit/alpha
 
-mul s0, s0, t2 # multiply s0 by the radix
+#software multiply function used
+sd ra, -8(sp)
+mv a0,s0
+mv a1,t2
+jal fakemul
+mv s0,a0
+ld ra, -8(sp)
+
+#original mul instruction only available with m extension
+#mul s0, s0, t2 # multiply s0 by the radix
+
 add s0, s0, t0 # add the correct value of this digit
 
 j read_strint # jump back and continue the loop if nothing has exited it
