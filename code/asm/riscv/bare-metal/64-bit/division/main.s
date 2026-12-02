@@ -19,7 +19,9 @@ char:  .byte 0, 0 #temporary storage for putchar function
 string0: .asciz "RISC-V Assembly Division Test\n"
 string1: .asciz "Test 0: using hardware division\n"
 string2: .asciz "Test 1: using software division\n"
-string3: .asciz "Test completed\n"
+string3: .asciz "Test 2: using hardware multiply\n"
+string4: .asciz "Test 3: using software multiply\n"
+string5: .asciz "Test completed\n"
 
 #strings for integer input via the strint function
 input_int_0: .asciz "0"
@@ -50,9 +52,6 @@ main:          #now the fun part begins
 #print some strings for information on this program
 la s0, string0
 jal putstr
-la s0, string1
-jal putstr
-
 #change number radix to decimal
 li t0, 10    #load t0 register with the new radix
 la t1, radix #load t1 register with the address the radix will go to
@@ -63,14 +62,17 @@ li t0, 8         #load t0 register with the new width
 la t1, int_width #load t1 register with the address the width will go to
 sb t0, 0(t1)     #save t0 register (byte) to address t1
 
+la s0, string1
+jal putstr
+
 li s0,256
 li s1,10
 
 jal putint
 jal putline
 
-remu s2, s0, s1  #t0=remainder of the previous division
-divu s0, s0, s1  #s0=s0/t2 (divide s0 by the radix value in t2)
+remu s2, s0, s1  #s2=s0%s1
+divu s0, s0, s1  #s0=s0/s1
 
 jal putint
 jal putline
@@ -98,6 +100,20 @@ jal putint
 jal putline
 
 la s0, string3
+jal putstr
+
+li s0,256
+li s1,10
+
+jal putint
+jal putline
+
+mul s0, s0, s1  #s0=s0*s1
+
+jal putint
+jal putline
+
+la s0, string5
 jal putstr
 
 #Trigger QEMU poweroff via SiFive Test Finisher
