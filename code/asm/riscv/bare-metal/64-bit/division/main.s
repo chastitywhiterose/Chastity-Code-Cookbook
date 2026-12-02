@@ -16,7 +16,7 @@ char:  .byte 0, 0 #temporary storage for putchar function
 .section .rodata #read only data
 
 #strings for program information
-string0: .asciz "RISC-V Assembly Division Test\n"
+string0: .asciz "RISC-V Assembly Multiplication and Division Test\n"
 string1: .asciz "Test 0: using hardware division\n"
 string2: .asciz "Test 1: using software division\n"
 string3: .asciz "Test 2: using hardware multiply\n"
@@ -113,6 +113,22 @@ mul s0, s0, s1  #s0=s0*s1
 jal putint
 jal putline
 
+la s0, string4
+jal putstr
+
+li a0,256
+li a1,10
+
+mv s0,a0
+jal putint
+jal putline
+
+jal fakemul
+
+mv s0,a0
+jal putint
+jal putline
+
 la s0, string5
 jal putstr
 
@@ -124,6 +140,32 @@ sw t1, 0(t0)           # Write 0x5555 to 0x100000
 halt:
 wfi                    # Wait for interrupt (low-power idle)
 j halt                 # Infinite loop
+
+###############################################################################
+# Fake software multiply function to multiply a0 register by a1 register      #
+# This function uses only addition, bitwise AND, and left and right bitshifts #
+###############################################################################
+
+fakemul:
+mv a2,a0
+mv a3,a1
+mv a0,zero
+
+fakemul_loop:
+beq a3, zero, fakemul_end
+
+andi a4,a3,1 #a4=a3&1 (get the low bit)
+beq a4,zero,lowbit_0
+lowbit_1:
+add a0,a0,a2
+lowbit_0:
+
+slli a2,a2,1 #shift left logical once
+srli a3,a3,1 #shift right logical once
+j fakemul_loop
+
+fakemul_end:
+ret
 
 ###############################################################################
 # Fake software division function to divide a0 register by a1 register        #
