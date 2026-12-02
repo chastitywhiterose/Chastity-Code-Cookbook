@@ -27,6 +27,11 @@ jal putstr
 la s0, string1
 jal putstr
 
+#Trigger QEMU poweroff via SiFive Test Finisher
+li t0, 0x100000        # Base address of SiFive test device on QEMU virt
+li t1, 0x5555          # FINISHER_PASS value (triggers poweroff with exit code 0)
+sw t1, 0(t0)           # Write 0x5555 to 0x100000
+
 halt:
 wfi     #Wait for interrupt (low-power idle)
 j halt  #Infinite loop
