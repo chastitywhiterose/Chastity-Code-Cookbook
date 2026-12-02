@@ -104,8 +104,9 @@ j halt                 # Infinite loop
 
 ###############################################################################
 # Fake software division function to divide a0 register by a1 register        #
+# a0 is the dividend (the number we will divide into by the divisor)          #
+# a1 is the divisor (see how many times we can subtract this from dividend)   #
 ###############################################################################
-
 
 fakedivu:
 beq a1, zero, fakedivu_end #if divisor is zero, cannot divide
@@ -116,14 +117,23 @@ li a7,1 #set to 1 to be used as counter for register size bits (like 32 or 64)
 
 fakedivu_loop:
 
-#slli a7,a7,1
+slli a5,a5,1 #left shift a5 (quotient) once
+slli a6,a6,1 #left shift a6 (remainder) once
 
-add a7,a7,a7
+blt a0,zero,signbit_1 #if signbit of a0 is 1 add it to a6
+j signbit_0
+signbit_1:
+addi a6,a6,1
+signbit_0:
+slli a0,a0,1 #left shift a0 (dividend) once
 
-beq a7, zero, fakedivu_end
+slli a7,a7,1 #left shift a7 once
+beq a7, zero, fakedivu_end #if all bits have been used, end function
 j fakedivu_loop
 
 fakedivu_end:
+mv a0,a5
+mv a1,a6
 ret
 
 
