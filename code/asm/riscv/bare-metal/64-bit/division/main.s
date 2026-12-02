@@ -49,9 +49,10 @@ la sp, stack_top         #address defined in the data section
 
 main:          #now the fun part begins  
 
-#print some strings for information on this program
+#print some information about this program
 la s0, string0
 jal putstr
+
 #change number radix to decimal
 li t0, 10    #load t0 register with the new radix
 la t1, radix #load t1 register with the address the radix will go to
@@ -207,9 +208,6 @@ fakedivu_end:
 mv a0,a5
 mv a1,a6
 ret
-
-
-
 
 ###############################################################################
 # This putstr function is for a RISC-V bootloader while running from QEMU     #
