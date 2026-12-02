@@ -1,0 +1,24 @@
+int bitdiv(int di,int si)
+{
+ int ax=0,bx=0,cx=1;
+ if(si==0){return 0;} /*division by zero is invalid*/
+
+ while(cx!=0)
+ {
+  ax<<=1;
+  bx<<=1;
+  if(di&sign_bit){bx|=1;}
+  di<<=1;
+  
+  if(bx>=si)
+  {
+   bx=sub(bx,si);
+   ax|=1;
+  }
+ 
+  cx<<=1;
+ }
+
+ mod=bx;
+ return ax;
+}

@@ -19,6 +19,7 @@ char:  .byte 0, 0 #temporary storage for putchar function
 string0: .asciz "RISC-V Assembly Division Test\n"
 string1: .asciz "Test 0: using hardware division\n"
 string2: .asciz "Test 1: using software division\n"
+string3: .asciz "Test completed\n"
 
 #strings for integer input via the strint function
 input_int_0: .asciz "0"
@@ -46,7 +47,7 @@ la sp, stack_top         #address defined in the data section
 
 main:          #now the fun part begins  
 
-#print some strings to test output
+#print some strings for information on this program
 la s0, string0
 jal putstr
 la s0, string1
@@ -89,6 +90,9 @@ mv s0,a1
 jal putint
 jal putline
 
+la s0, string3
+jal putstr
+
 #Trigger QEMU poweroff via SiFive Test Finisher
 li t0, 0x100000        # Base address of SiFive test device on QEMU virt
 li t1, 0x5555          # FINISHER_PASS value (triggers poweroff with exit code 0)
@@ -104,8 +108,28 @@ j halt                 # Infinite loop
 
 
 fakedivu:
+beq a1, zero, fakedivu_end #if divisor is zero, cannot divide
 
+li a5,0 #will become the quotient, init to 0
+li a6,0 #will become the remainder, init to 0
+li a7,1 #set to 1 to be used as counter for register size bits (like 32 or 64)
+
+fakedivu_loop:
+beq a7, zero, fakedivu_end
+
+mv s0,a7
+jal putint
+jal putline
+
+slli a7,a7,1
+
+j fakedivu_loop
+
+fakedivu_end:
 ret
+
+
+
 
 ###############################################################################
 # This putstr function is for a RISC-V bootloader while running from QEMU     #
