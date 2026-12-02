@@ -115,14 +115,12 @@ li a6,0 #will become the remainder, init to 0
 li a7,1 #set to 1 to be used as counter for register size bits (like 32 or 64)
 
 fakedivu_loop:
+
+#slli a7,a7,1
+
+add a7,a7,a7
+
 beq a7, zero, fakedivu_end
-
-mv s0,a7
-jal putint
-jal putline
-
-slli a7,a7,1
-
 j fakedivu_loop
 
 fakedivu_end:
