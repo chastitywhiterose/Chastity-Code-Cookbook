@@ -62,8 +62,8 @@ li t0, 8         #load t0 register with the new width
 la t1, int_width #load t1 register with the address the width will go to
 sb t0, 0(t1)     #save t0 register (byte) to address t1
 
-li s0,1000
-li s1,3
+li s0,256
+li s1,10
 
 remu s2, s0, s1  #t0=remainder of the previous division
 divu s0, s0, s1  #s0=s0/t2 (divide s0 by the radix value in t2)
@@ -77,6 +77,18 @@ jal putline
 la s0, string2
 jal putstr
 
+li a0,256
+li a1,10
+
+jal fakedivu
+
+mv s0,a0
+jal putint
+jal putline
+mv s0,a1
+jal putint
+jal putline
+
 #Trigger QEMU poweroff via SiFive Test Finisher
 li t0, 0x100000        # Base address of SiFive test device on QEMU virt
 li t1, 0x5555          # FINISHER_PASS value (triggers poweroff with exit code 0)
@@ -85,6 +97,15 @@ sw t1, 0(t0)           # Write 0x5555 to 0x100000
 halt:
 wfi                    # Wait for interrupt (low-power idle)
 j halt                 # Infinite loop
+
+###############################################################################
+# Fake software division function to divide a0 register by a1 register        #
+###############################################################################
+
+
+fakedivu:
+
+ret
 
 ###############################################################################
 # This putstr function is for a RISC-V bootloader while running from QEMU     #
