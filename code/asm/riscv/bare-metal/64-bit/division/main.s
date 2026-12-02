@@ -127,6 +127,12 @@ addi a6,a6,1
 signbit_0:
 slli a0,a0,1 #left shift a0 (dividend) once
 
+#is remainder big enough to subtract divisor from?
+blt a6,a1,toosmall #branch if a6 is less than a1
+#otherwise a6 is greater than or equal to a1
+sub a6,a6,a1 #subtract a1 from a6
+toosmall:
+
 slli a7,a7,1 #left shift a7 once
 beq a7, zero, fakedivu_end #if all bits have been used, end function
 j fakedivu_loop
