@@ -66,6 +66,9 @@ sb t0, 0(t1)     #save t0 register (byte) to address t1
 li s0,256
 li s1,10
 
+jal putint
+jal putline
+
 remu s2, s0, s1  #t0=remainder of the previous division
 divu s0, s0, s1  #s0=s0/t2 (divide s0 by the radix value in t2)
 
@@ -80,6 +83,10 @@ jal putstr
 
 li a0,256
 li a1,10
+
+mv s0,a0
+jal putint
+jal putline
 
 jal fakedivu
 
