@@ -1,5 +1,5 @@
 /*
-This is the original C version of chastehex upon which the Assembly versions were based.
+This is the standard C version of chastehex upon which the Assembly versions were based.
 */
 
 #include <stdio.h>
@@ -40,7 +40,8 @@ void hexdump()
 {
  int x,address=0;
  x=0;
- while((count=fread(bytes,1,16,fp)))
+ count=fread(bytes,1,16,fp);
+ while(count)
  {
   int_width=8;
   putint(address);
@@ -58,6 +59,7 @@ void hexdump()
   putstr("\n");
 
   address+=count;
+  count=fread(bytes,1,16,fp);
  }
  putstr("EOF\n");
 }

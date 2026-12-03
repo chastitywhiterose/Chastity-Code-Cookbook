@@ -1,5 +1,5 @@
 /*
-This is the original C version of chastehex upon which the Assembly versions were based.
+This is the unistd.h C version of chastehex upon which the Assembly versions were based.
 */
 
 #include <unistd.h>

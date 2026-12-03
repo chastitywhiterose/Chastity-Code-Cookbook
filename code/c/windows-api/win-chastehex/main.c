@@ -1,16 +1,19 @@
-#include <windows.h>
+/*
+This is the Windows  C version of chastehex upon which the Assembly versions were based.
+*/
 
-HANDLE stdout; /*used to store standard output handle*/
+#include <windows.h>
+void* stdout; /*used to store standard output handle*/
 #include "win-chastelib.h"
 
-HANDLE fp; /*file pointer*/
+void* fp; /*file pointer*/
 char bytes[17]; /*the byte buffer for hex and text dumping*/
 unsigned long int count=1; /*keeps track of how many bytes were read during each row*/
 
 /*outputs the ASCII text to the right of the hex field*/
 void textdump()
 {
- int a,x=0;
+ unsigned int a,x=0;
 
  x=count;
  while(x<0x10)
@@ -35,7 +38,7 @@ void textdump()
 
 void hexdump()
 {
- int x,address=0;
+ unsigned int x,address=0;
  x=0;
  ReadFile(fp,bytes,16,&count,NULL);
  while(count)
@@ -67,7 +70,7 @@ int main(int argc, char *argv[])
  
  
  
- stdout=GetStdHandle(STD_OUTPUT_HANDLE);
+ stdout=GetStdHandle(-11);
    
  radix=0x10; /*set radix for integer output*/
  int_width=1; /*set default integer width*/
