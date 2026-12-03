@@ -8,12 +8,12 @@ This is the standard C version of chastehex upon which the Assembly versions wer
 
 FILE* fp; /*file pointer*/
 char bytes[17]; /*the byte buffer for hex and text dumping*/
-int count=1; /*keeps track of how many bytes were read during each row*/
+unsigned long int count=1; /*keeps track of how many bytes were read during each row*/
 
 /*outputs the ASCII text to the right of the hex field*/
 void textdump()
 {
- int a,x=0;
+ unsigned int a,x=0;
 
  x=count;
  while(x<0x10)
@@ -38,13 +38,13 @@ void textdump()
 
 void hexdump()
 {
- int x,address=0;
+ unsigned int x,offset=0;
  x=0;
  count=fread(bytes,1,16,fp);
  while(count)
  {
   int_width=8;
-  putint(address);
+  putint(offset);
   putstr(" ");
 
   int_width=2;
@@ -58,7 +58,7 @@ void hexdump()
   textdump();
   putstr("\n");
 
-  address+=count;
+  offset+=count;
   count=fread(bytes,1,16,fp);
  }
  putstr("EOF\n");
@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
 {
  int argx,x,c;
    
- radix=0x10; /*set radix for integer output*/
+ radix=0x10;  /*set radix for integer output*/
  int_width=1; /*set default integer width*/
 
  if(argc==1)
@@ -90,6 +90,8 @@ int main(int argc, char *argv[])
   {
    putstr(argv[1]);
    putstr("\nFailed to open file\n");
+
+
    return 1;
   }
   else
@@ -106,22 +108,24 @@ int main(int argc, char *argv[])
 
  if(argc>2)
  {
-  x=strint(argv[2]); /*extract a number from the argument string after the filename*/
-  fseek(fp,x,SEEK_SET); /*seek to the address given in argument*/
+  /*extract a number from the argument string after the filename*/
+  x=strint(argv[2]);
+  /*seek to the address given in argument*/
+  fseek(fp,x,SEEK_SET);
  }
 
  /*read a byte at address of second arg*/
  if(argc==3)
  {
-  c=fgetc(fp);
+  count=fread(bytes,1,1,fp);
   int_width=8;
   putint(x);
   putstr(" ");
-  if(c==EOF){putstr("EOF");}
+  if(count==0){putstr("EOF");}
   else
   {
    int_width=2;
-   putint(c);
+   putint(bytes[0]);
   }
   putstr("\n");
  }
@@ -137,9 +141,9 @@ int main(int argc, char *argv[])
    putint(x);
    putstr(" ");
    int_width=2;
-   putint(c);
+   putint(c&0xFF);
    putstr("\n");
-   fputc(c,fp);
+   fwrite(&c,1,1,fp);
    x++;
    argx++;
   }
@@ -150,3 +154,6 @@ int main(int argc, char *argv[])
 }
 
 /* gcc -Wall -ansi -pedantic main.c -o chastehex */
+
+
+

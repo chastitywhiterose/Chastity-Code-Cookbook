@@ -38,13 +38,13 @@ void textdump()
 
 void hexdump()
 {
- unsigned int x,address=0;
+ unsigned int x,offset=0;
  x=0;
  ReadFile(fp,bytes,16,&count,NULL);
  while(count)
  {
   int_width=8;
-  putint(address);
+  putint(offset);
   putstr(" ");
 
   int_width=2;
@@ -58,7 +58,7 @@ void hexdump()
   textdump();
   putstr("\n");
 
-  address+=count;
+  offset+=count;
   ReadFile(fp,bytes,16,&count,NULL);
  }
  putstr("EOF\n");
@@ -67,12 +67,8 @@ void hexdump()
 int main(int argc, char *argv[])
 {
  int argx,x,c;
- 
- 
- 
  stdout=GetStdHandle(-11);
-   
- radix=0x10; /*set radix for integer output*/
+ radix=0x10;  /*set radix for integer output*/
  int_width=1; /*set default integer width*/
 
  if(argc==1)
@@ -89,7 +85,6 @@ int main(int argc, char *argv[])
 
  if(argc>1)
  {
-/*  fp=fopen(argv[1],"rb+");*/
   fp=CreateFile(argv[1],GENERIC_ALL,FILE_SHARE_READ,NULL,OPEN_EXISTING,FILE_ATTRIBUTE_NORMAL,NULL);
   if(fp==INVALID_HANDLE_VALUE)
   {
@@ -113,7 +108,9 @@ int main(int argc, char *argv[])
 
  if(argc>2)
  {
-  x=strint(argv[2]); /*extract a number from the argument string after the filename*/
+  /*extract a number from the argument string after the filename*/
+  x=strint(argv[2]);
+  /*seek to the address given in argument*/
   SetFilePointer(fp,x,NULL,SEEK_SET);
  }
 
@@ -144,10 +141,9 @@ int main(int argc, char *argv[])
    putint(x);
    putstr(" ");
    int_width=2;
-   putint(c);
+   putint(c&0xFF);
    putstr("\n");
    WriteFile(fp,&c,1,0,0);
-   /*fputc(c,fp);*/
    x++;
    argx++;
   }
@@ -158,3 +154,6 @@ int main(int argc, char *argv[])
 }
 
 /* gcc -Wall -ansi -pedantic main.c -o chastehex */
+
+
+
