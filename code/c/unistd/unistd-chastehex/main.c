@@ -8,12 +8,12 @@ This is the unistd.h C version of chastehex upon which the Assembly versions wer
 
 int fd; /*file descriptor used in unistd*/
 char bytes[17]; /*the byte buffer for hex and text dumping*/
-int count=1; /*keeps track of how many bytes were read during each row*/
+unsigned long int count=1; /*keeps track of how many bytes were read during each row*/
 
 /*outputs the ASCII text to the right of the hex field*/
 void textdump()
 {
- int a,x=0;
+ unsigned int a,x=0;
 
  x=count;
  while(x<0x10)
@@ -38,12 +38,13 @@ void textdump()
 
 void hexdump()
 {
- int x,address=0;
+ unsigned int x,offset=0;
  x=0;
- while((count=read(fd,bytes,16)))
+ count=read(fd,bytes,16);
+ while(count)
  {
   int_width=8;
-  putint(address);
+  putint(offset);
   putstr(" ");
 
   int_width=2;
@@ -57,7 +58,8 @@ void hexdump()
   textdump();
   putstr("\n");
 
-  address+=count;
+  offset+=count;
+  count=read(fd,bytes,16);
  }
  putstr("EOF\n");
 }
@@ -66,7 +68,7 @@ int main(int argc, char *argv[])
 {
  int argx,x,c;
    
- radix=0x10; /*set radix for integer output*/
+ radix=0x10;  /*set radix for integer output*/
  int_width=1; /*set default integer width*/
 
  if(argc==1)
@@ -83,14 +85,13 @@ int main(int argc, char *argv[])
 
  if(argc>1)
  {
-  /*
-   open the file for reading or writing because
-   chastehex is unique in that it can do both
-  */
   fd=open(argv[1],O_RDWR);
   if(fd==-1)
   {
-   putstr("Failed to open file\n");
+   putstr(argv[1]);
+   putstr("\nFailed to open file\n");
+
+
    _exit(1); 
   }
   else
@@ -98,7 +99,6 @@ int main(int argc, char *argv[])
    putstr(argv[1]);
    putstr("\n");
   }
- 
  }
 
  if(argc==2)
@@ -108,30 +108,24 @@ int main(int argc, char *argv[])
 
  if(argc>2)
  {
-  x=strint(argv[2]); /*extract a number from the argument string after the filename*/
-  lseek(fd,x,SEEK_SET); /*seek to the address given in argument*/
+  /*extract a number from the argument string after the filename*/
+  x=strint(argv[2]);
+  /*seek to the address given in argument*/
+  lseek(fd,x,SEEK_SET);
  }
 
  /*read a byte at address of second arg*/
  if(argc==3)
  {
-
-  count=read(fd,&c,1);
+  count=read(fd,bytes,1);
   int_width=8;
-  putstr(intstr(x));
+  putint(x);
   putstr(" ");
-  /*
-   according to the read function manual page "man 2 read",
-   a return of 0 means the end of file and
-   a return of -1 means some kind of error
-   therefore, anything less than 1 means we should stop reading
-   and assume End Of File by printing EOF
-  */
-  if(count<1){putstr("EOF");}
+  if(count==0){putstr("EOF");}
   else
   {
    int_width=2;
-   putint(c);
+   putint(bytes[0]);
   }
   putstr("\n");
  }
@@ -147,7 +141,7 @@ int main(int argc, char *argv[])
    putint(x);
    putstr(" ");
    int_width=2;
-   putint(c);
+   putint(c&0xFF);
    putstr("\n");
    write(fd,&c,1);
    x++;
@@ -160,4 +154,6 @@ int main(int argc, char *argv[])
 }
 
 /* gcc -Wall -ansi -pedantic main.c -o chastehex */
+
+
 
