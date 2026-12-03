@@ -1,9 +1,7 @@
 #include <windows.h>
 
 HANDLE stdout; /*used to store standard output handle*/
-
 #include "win-chastelib.h"
-
 
 int main(int argc, char *argv[])
 {
