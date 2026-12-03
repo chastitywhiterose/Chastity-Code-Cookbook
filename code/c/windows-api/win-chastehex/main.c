@@ -65,6 +65,8 @@ int main(int argc, char *argv[])
 {
  int argx,x,c;
  
+ 
+ 
  stdout=GetStdHandle(STD_OUTPUT_HANDLE);
    
  radix=0x10; /*set radix for integer output*/
@@ -109,7 +111,7 @@ int main(int argc, char *argv[])
  if(argc>2)
  {
   x=strint(argv[2]); /*extract a number from the argument string after the filename*/
-  fseek(fp,x,SEEK_SET); /*seek to the address given in argument*/
+  SetFilePointer(fp,x,NULL,SEEK_SET);
  }
 
  /*read a byte at address of second arg*/
