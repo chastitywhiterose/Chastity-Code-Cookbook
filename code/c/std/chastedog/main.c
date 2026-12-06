@@ -9,7 +9,7 @@ int main(int argc, char *argv[])
  char *fs; /*pointer to a char array to be created*/
  char *s,*s1;
  int flength,count;
-   
+
  if(argc==1)
  {
   putstr("chastedog usage:\n\n");
