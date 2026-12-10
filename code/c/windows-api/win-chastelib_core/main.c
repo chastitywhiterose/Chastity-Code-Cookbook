@@ -1,14 +1,10 @@
 #include <windows.h>
-
 HANDLE stdout; /*used to store standard output handle*/
 #include "win-chastelib.h"
-
 int main(int argc, char *argv[])
 {
  int a=0,b;
- 
  stdout=GetStdHandle(STD_OUTPUT_HANDLE);
-
  radix=16;
  int_width=1;
 
@@ -39,14 +35,11 @@ int main(int argc, char *argv[])
   if(a>=0x20 && a<=0x7E)
   {
    putstr(" ");
-   /*putchar(a);*/
    WriteFile(stdout,&a,1,0,0);
   }
-
   putstr("\n");
   a+=1;
  }
-    
- ExitProcess(ERROR_SUCCESS);
+ putstr("Output written with Windows WriteFile function\n");
+ ExitProcess(0);
 }
-

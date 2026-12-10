@@ -1,6 +1,6 @@
 #include <stdio.h>
-#include "chastelib.h"
 
+#include "chastelib.h"
 int main(int argc, char *argv[])
 {
  int a=0,b;
@@ -37,13 +37,9 @@ int main(int argc, char *argv[])
    putstr(" ");
    fwrite(&a,1,1,stdout);
   }
-
   putstr("\n");
   a+=1;
  }
-
- putstr("Output written with libc fwrite function\n");
-    
+ putstr("Output written with standard fwrite function\n");
  return 0;
 }
-

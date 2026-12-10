@@ -103,17 +103,20 @@ CloseHandle(fp);
 return 0;
 ```
 
+# Function Reference
+
 <https://learn.microsoft.com/en-us/windows/console/getstdhandle>  
 <https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-writefile>  
 <https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-readfile>  
 <https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilea>  
+<https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle>  
 <https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfilepointer>  
 
 Optional 64 bit ex function for setting the file pointer
 
 <https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-setfilepointerex>  
 
-<https://learn.microsoft.com/en-us/windows/win32/api/handleapi/nf-handleapi-closehandle>  
+
 
 
 This documentation file, although a useful description, is no substitute for reading and understanding the entire source code. It took me months to write it as good as I have, but I understand every part and can answer questions.

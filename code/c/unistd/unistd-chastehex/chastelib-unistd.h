@@ -10,50 +10,10 @@
 */
 
 /*
- These following lines define a static array with a size big enough to store the digits of an integer, including padding it with extra zeroes.
- The integer conversion function (intstr) always references a pointer to this global string, and this allows other C standard library functions
- such as printf to display the integers to standard output or even possibly to files.
- This string can be repurposed for absolutely anything I desire.
-*/
-
-
-#define usl 0x100 /*usl stands for Unsigned or Universal String Length.*/
-char int_string[usl+1]; /*global string which will be used to store string of integers. Size is usl+1 for terminating zero*/
-
-/*radix or base for integer output. 2=binary, 8=octal, 10=decimal, 16=hexadecimal*/
-int radix=2;
-/*default minimum digits for printing integers*/
-int int_width=1;
-
-/*
-The intstr function is one that I wrote because the standard library can display integers as decimal, octal, or hexadecimal, but not any other bases(including binary, which is my favorite).
-
-My function corrects this, and in my opinion, such a function should have been part of the standard library, but I'm not complaining because now I have my own, which I can use forever!
-More importantly, it can be adapted for any programming language in the world if I learn the basics of that language. That being said, C is the best language and I will use it forever.
-*/
-
-char *intstr(unsigned int i)    /*Chastity's supreme integer to string conversion function*/
-{
- int width=0;                   /*the width or how many digits including prefixed zeros are printed*/
- char *s=int_string+usl;        /*a pointer starting to the place where we will end the string with zero*/
- *s=0;                          /*set the zero that terminates the string in the C language*/
- while(i!=0 || width<int_width) /*loop to fill the string with every required digit plus prefixed zeros*/
- {
-  s--;                          /*decrement the pointer to go left for correct digit placing*/
-  *s=i%radix;                   /*get the remainder of division by the radix or base*/
-  i/=radix;                     /*divide the input by radix*/
-  if(*s<10){*s+='0';}           /*fconvert digits 0 to 9 to the ASCII character for that digit*/
-  else{*s=*s+'A'-10;}           /*for digits higher than 9, convert to letters starting at A*/
-  width++;                      /*increment the width so we know when enough digits are saved*/
- }
- return s;                      /*return this string to be used by putstr,printf,std::cout or whatever*/
-}
-
-
-/*
- putstring: system call edition
- This function prints a string using the write POSIX system call.
- This changes only one line from the C fwrite function to the standard Unix write call
+ putstring: write system call edition
+ This function prints a string using the write system call.
+ which is available as part of the C POSIX Library.
+ https://man7.org/linux/man-pages/man2/write.2.html
  
  This algorithm is the best C representation of how my Assembly programs also work.
  Its true purpose is to be used in the putint function for conveniently printing integers, 
@@ -81,6 +41,45 @@ int putstring(const char *s)
  include this same source file and use it for ncurses based projects.
 */
 int (*putstr)(const char *)=putstring;
+
+/*
+ These following lines define a static array with a size big enough to store the digits of an integer, including padding it with extra zeroes.
+ The integer conversion function (intstr) always references a pointer to this global string, and this allows other C standard library functions
+ such as printf to display the integers to standard output or even possibly to files.
+ This string can be repurposed for absolutely anything I desire.
+*/
+
+#define usl 0x100 /*usl stands for Unsigned or Universal String Length.*/
+char int_string[usl+1]; /*global string which will be used to store string of integers. Size is usl+1 for terminating zero*/
+
+/*radix or base for integer output. 2=binary, 8=octal, 10=decimal, 16=hexadecimal*/
+int radix=2;
+/*default minimum digits for printing integers*/
+int int_width=1;
+
+/*
+The intstr function is one that I wrote because the standard library can display integers as decimal, octal, or hexadecimal, but not any other bases(including binary, which is my favorite).
+
+My function corrects this, and in my opinion, such a function should have been part of the standard library, but I'm not complaining because now I have my own, which I can use forever!
+More importantly, it can be adapted for any programming language in the world if I learn the basics of that language. That being said, C is the best language and I will use it forever.
+*/
+
+char *intstr(unsigned int i)    /*Chastity's supreme integer to string conversion function*/
+{
+ int width=0;                   /*the width or how many digits including prefixed zeros are printed*/
+ char *s=int_string+usl;        /*a pointer starting to the place where we will end the string with zero*/
+ *s=0;                          /*set the zero that terminates the string in the C language*/
+ while(i!=0 || width<int_width) /*loop to fill the string with every required digit plus prefixed zeros*/
+ {
+  s--;                          /*decrement the pointer to go left for correct digit placing*/
+  *s=i%radix;                   /*get the remainder of division by the radix or base*/
+  i/=radix;                     /*divide the input by radix*/
+  if(*s<10){*s+='0';}           /*convert digits 0 to 9 to the ASCII character for that digit*/
+  else{*s=*s+'A'-10;}           /*for digits higher than 9, convert to letters starting at A*/
+  width++;                      /*increment the width so we know when enough digits are saved*/
+ }
+ return s;                      /*return this string to be used by putstr,printf,std::cout or whatever*/
+}
 
 /*
  This function uses both intstr and putstring to print an integer in the currently selected radix and width.

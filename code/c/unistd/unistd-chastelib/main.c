@@ -1,6 +1,6 @@
 #include <unistd.h>
-#include "chastelib-unistd.h"
 
+#include "chastelib-unistd.h"
 int main(int argc, char *argv[])
 {
  int a=0,b;
@@ -37,13 +37,9 @@ int main(int argc, char *argv[])
    putstr(" ");
    write(1,&a,1);
   }
-
   putstr("\n");
   a+=1;
  }
- 
  putstr("Output written with POSIX write function\n");
-
  _exit(0);
 }
-

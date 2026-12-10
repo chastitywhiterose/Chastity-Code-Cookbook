@@ -10,12 +10,44 @@
 */
 
 /*
+ putstring: fwrite edition
+ This function prints a string using the fwrite,
+ which is available as part of the C Standard Library.
+ https://cppreference.com/w/c/io/fwrite.html
+
+ This algorithm is the best C representation of how my Assembly programs also work.
+ Its true purpose is to be used in the putint function for conveniently printing integers, 
+ but it can print any valid string.
+*/
+
+int putstring(const char *s)
+{
+ int count=0;              /*used to count how many bytes will be written*/
+ const char *p=s;          /*pointer used to find terminating zero of string*/
+ while(*p){p++;}           /*loop until zero found and immediately exit*/
+ count=p-s;                /*count is the difference of pointers p and s*/
+ fwrite(s,1,count,stdout); /*https://cppreference.com/w/c/io/fwrite.html*/
+ return count;             /*return how many bytes were written*/
+}
+
+/*
+ A function pointer named putstr which is a shorter name for calling putstring
+ But this doesn't exist just to save bytes of source files. Otherwise I wouldn't have these huge comments!
+ This exists so that all strings can be redirected to another function for output.
+ For example, if the strings were written to a log file during a game which didn't use a terminal.
+ 
+ But the most common use case is "putstr=addstr" when using the ncurses library to manage
+ terminal control functions for a text based game. Having the putstr pointer allows me to 
+ include this same source file and use it for ncurses based projects.
+*/
+int (*putstr)(const char *)=putstring;
+
+/*
  These following lines define a static array with a size big enough to store the digits of an integer, including padding it with extra zeroes.
  The integer conversion function (intstr) always references a pointer to this global string, and this allows other C standard library functions
  such as printf to display the integers to standard output or even possibly to files.
  This string can be repurposed for absolutely anything I desire.
 */
-
 
 #define usl 0x100 /*usl stands for Unsigned or Universal String Length.*/
 char int_string[usl+1]; /*global string which will be used to store string of integers. Size is usl+1 for terminating zero*/
@@ -48,38 +80,6 @@ char *intstr(unsigned int i)    /*Chastity's supreme integer to string conversio
  }
  return s;                      /*return this string to be used by putstr,printf,std::cout or whatever*/
 }
-
-/*
- putstring: fwrite edition
- This function prints a string using the fwrite function.
- fwrite is available as part of the C Standard Library.
-
- This algorithm is the best C representation of how my Assembly programs also work.
- Its true purpose is to be used in the putint function for conveniently printing integers, 
- but it can print any valid string.
-*/
-
-int putstring(const char *s)
-{
- int count=0;              /*used to count how many bytes will be written*/
- const char *p=s;          /*pointer used to find terminating zero of string*/
- while(*p){p++;}           /*loop until zero found and immediately exit*/
- count=p-s;                /*count is the difference of pointers p and s*/
- fwrite(s,1,count,stdout); /*https://cppreference.com/w/c/io/fwrite.html*/
- return count;             /*return how many bytes were written*/
-}
-
-/*
- A function pointer named putstr which is a shorter name for calling putstring
- But this doesn't exist just to save bytes of source files. Otherwise I wouldn't have these huge comments!
- This exists so that all strings can be redirected to another function for output.
- For example, if the strings were written to a log file during a game which didn't use a terminal.
- 
- But the most common use case is "putstr=addstr" when using the ncurses library to manage
- terminal control functions for a text based game. Having the putstr pointer allows me to 
- include this same source file and use it for ncurses based projects.
-*/
-int (*putstr)(const char *)=putstring;
 
 /*
  This function uses both intstr and putstring to print an integer in the currently selected radix and width.
@@ -145,14 +145,12 @@ int strint(const char *s)
    putstr(" is not a valid character for radix.\n");
    break;
   }
- 
   i*=radix;
   i+=c;
   s++;
  }
  return i;
 }
-
 
 /*
  Those four functions above are the core of chastelib.
