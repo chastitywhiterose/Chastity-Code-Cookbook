@@ -9,6 +9,8 @@ int_end: .byte 0 //the terminating zero of the integer string
 radix: .quad 2   //the radix the number will be shown in
 int_width: .quad 1 //one digit by default
 
+char:  .byte 0, 0 //temporary storage for putchar function
+
 .section .text
 .global _start
 
@@ -43,8 +45,9 @@ bl putstr //branch and link to putstr
 ldr x0,=string0
 bl putstr //branch and link to putstr
 
-//mov x0,1987
+mov x0,1987
 bl putint
+bl putline
 
 halt:
     wfe
@@ -153,7 +156,7 @@ add sp, sp, #-16
 str lr, [sp]        //store lr at address of sp
 str x0, [sp,8]      //store x0 at address of sp+8
 
-#jal intstr
+bl intstr
 bl putstr
 
 ldr lr, [sp]        //load lr from address of sp
@@ -162,10 +165,33 @@ add sp, sp, #16
 
 ret
 
+# the putline function prints a newline to standard output
+
+putline:
+
+add sp,sp, #-16    //subtract 16 from stack pointer
+str lr, [sp]       //store lr at address of sp
+str x0, [sp,8]     //store x0 at address of sp+8
+
+ldr x0, =line
+bl putstr
+
+ldr lr, [sp]       //load lr from address of sp
+ldr x0, [sp,#8]    //load x0 from address of sp+8
+add sp,sp, #16     //add 16 to stack pointer
+
+ret
+
 .section .rodata
 
 string0: .asciz "Hello, World of ARM Assembly!\n"
 string1: .asciz "The putstr function is written!\n"
+
+//These variables are for outputting special strings
+//such as a newline, space, or a single character based on s0
+
+space: .byte 0x20, 0
+line:  .byte 0x0A, 0
 
 .section .bss
 .align 16
