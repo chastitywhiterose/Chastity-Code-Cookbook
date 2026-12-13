@@ -19,3 +19,62 @@ int teletype_demo_galatians()
 
  return 0;
 }
+
+/*
+most of this function was copied from main.c the core suite for chastelib
+However, the idea is that text will be typed to the SDL Window instead of a real terminal.
+*/
+int teletype_demo_chastelib_count()
+{
+ int a=0,b;
+
+ cursor_left=main_font.char_scale*8;
+ sdl_clear();  /*clear the screen before we begin writing*/
+
+ main_font.char_scale=8;
+
+ radix=16;
+ int_width=1;
+
+ /*beg of chastelib count suite*/
+ putstr("Official test suite for the C version of chastelib.\n");
+
+ b=strint("100"); /*convert string to an integer*/
+ if(strint_errors) /*if there are errors, print some messages and exit the program*/
+ {
+  putstr("Input string passed to strint function contains errors.\n");
+  putstr("Please fix the invalid characters/radix and try again.\n");
+  return 0;
+ }
+ 
+ while(a<b)
+ {
+  radix=2;
+  int_width=8;
+  putint(a);
+  putstr(" ");
+  radix=16;
+  int_width=2;
+  putint(a);
+  putstr(" ");
+  radix=10;
+  int_width=3;
+  putint(a);
+
+  if(a>=0x20 && a<=0x7E)
+  {
+   putstr(" ");
+   sdl_putchar(a); /*print this character to the SDL window using a function I wrote*/
+   putchar(a);     /*print to stdout with libc putchar*/
+  }
+  putstr("\n");
+  a+=1;
+ }
+ putstr("Output written with standard fwrite function\n");
+ /*end of chastelib count suite*/
+
+  SDL_UpdateWindowSurface(window); /*update window to show the results*/
+  sdl_wait_escape(); /*wait till escape key pressed*/
+
+ return 0;
+}
