@@ -38,20 +38,65 @@ mov sp, x0
 //now the program begins
 main:
 
+mov x0,#16    //set default radix at beginning of program  
+ldr x1,=radix //load x1 with address of radix variable
+str x0,[x1]   //save the new radix
+
 ldr x0,=string0
 bl putstr //branch and link to putstr
 ldr x0,=string1
 bl putstr //branch and link to putstr
-ldr x0,=string0
-bl putstr //branch and link to putstr
 
-mov x0,#10
+mov x0,#0
+loop0:
+
+mov x2,#2
 ldr x1,=radix     //load x1 with address of radix variable
-str x0,[x1]       //save the new radix
+str x2,[x1]       //save the new radix
 
-mov x0,1987
+mov x2,#8
+ldr x1,=int_width //load x1 with address of radix variable
+str x2,[x1]       //save the new radix
+
 bl putint
+bl putspace
+
+mov x2,#16
+ldr x1,=radix     //load x1 with address of radix variable
+str x2,[x1]       //save the new radix
+
+mov x2,#2
+ldr x1,=int_width //load x1 with address of radix variable
+str x2,[x1]       //save the new radix
+
+bl putint
+bl putspace
+
+mov x2,#10
+ldr x1,=radix     //load x1 with address of radix variable
+str x2,[x1]       //save the new radix
+
+mov x2,#3
+ldr x1,=int_width //load x1 with address of radix variable
+str x2,[x1]       //save the new radix
+
+bl putint
+bl putspace
+
+cmp x0, 0x20
+b.lt not_char
+cmp x0, 0x7E
+b.gt not_char
+
+bl putchar
+
+not_char:        #jump here if character is outside range to print
+
 bl putline
+
+add x0, x0, #1
+cmp x0,#0x100
+b.ne loop0
 
 halt:
     wfe
@@ -79,10 +124,6 @@ ldr x2, [sp,#8]     //load x2 from address of sp+8
 add sp,sp, #16     //add 16 to stack pointer
 
 ret
-
-
-
-
 
 # The intstr function does several things at once and is the foundation for all integer output.
 # It uses the global radix variable to know which radix or number base to use when turning the integer to a string
@@ -182,6 +223,23 @@ ldr x0, [sp,#8]    //load x0 from address of sp+8
 add sp,sp, #16     //add 16 to stack pointer
 ret
 
+# the putchar function prints a char from low byte of x0 to standard output
+
+putchar:
+add sp,sp, #-24
+str lr, [sp]       //store lr at address of sp
+str x0, [sp,#8]     //store x0 at address of sp+8
+str x1, [sp,#16]    //store x0 at address of sp+8
+ldr x1, =char      //load char address to x1
+strb w0, [x1]      //store low byte of x0 at this temp address
+mov x0, x1         //mov char address to x0
+bl putstr
+ldr lr, [sp]       //load lr from address of sp
+ldr x0, [sp,#8]    //load x0 from address of sp+8
+ldr x1, [sp,#16]    //load x0 from address of sp+8
+add sp,sp, #24
+ret
+
 # the putspace function prints a space to standard output
 
 putspace:
@@ -199,7 +257,7 @@ ret
 .section .rodata
 
 string0: .asciz "Hello, World of ARM Assembly!\n"
-string1: .asciz "The putstr function is written!\n"
+string1: .asciz "The putstr and putint functions are written!\n"
 
 //These variables are for outputting special strings
 //such as a newline, space, or a single character based on s0
