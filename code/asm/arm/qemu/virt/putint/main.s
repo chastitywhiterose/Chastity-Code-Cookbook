@@ -125,11 +125,13 @@ add sp,sp, #16     //add 16 to stack pointer
 
 ret
 
-# The intstr function does several things at once and is the foundation for all integer output.
-# It uses the global radix variable to know which radix or number base to use when turning the integer to a string
-# It also uses the global int_width variable to determine how many leading zeros should be used for the string
-# The purpose of this is to make numbers look good when lined up when they are printed in a list.
-# radices 2 to 36 are supported. Digits higher than 9 will be capital letters
+/*
+ The intstr function does several things at once and is the foundation for all integer output.
+ It uses the global radix variable to know which radix or number base to use when turning the integer to a string
+ It also uses the global int_width variable to determine how many leading zeros should be used for the string
+ The purpose of this is to make numbers look good when lined up when they are printed in a list.
+ radices 2 to 36 are supported. Digits higher than 9 will be capital letters
+*/
 
 intstr:
 
@@ -210,7 +212,7 @@ add sp, sp, #16
 
 ret
 
-# the putline function prints a newline to standard output
+// the putline function prints a newline to standard output
 
 putline:
 add sp,sp, #-16    //subtract 16 from stack pointer
@@ -223,7 +225,7 @@ ldr x0, [sp,#8]    //load x0 from address of sp+8
 add sp,sp, #16     //add 16 to stack pointer
 ret
 
-# the putchar function prints a char from low byte of x0 to standard output
+// the putchar function prints a char from low byte of x0 to standard output
 
 putchar:
 add sp,sp, #-24
@@ -240,7 +242,7 @@ ldr x1, [sp,#16]    //load x0 from address of sp+8
 add sp,sp, #24
 ret
 
-# the putspace function prints a space to standard output
+// the putspace function prints a space to standard output
 
 putspace:
 add sp,sp, #-16    //subtract 16 from stack pointer
