@@ -31,7 +31,7 @@ int teletype_demo_chastelib_count()
  cursor_left=main_font.char_scale*8;
  sdl_clear();  /*clear the screen before we begin writing*/
 
- main_font.char_scale=8;
+ main_font.char_scale=4;
 
  radix=16;
  int_width=1;

@@ -397,6 +397,41 @@ void sdl_clear()
  putstring("\x1B[H"); /*reset terminal cursor to home*/
 }
 
+
+
+/*
+roll SDL surface pixels up by 1 pixel row
+*/
+void SDL_roll_up()
+{
+ int width,height;
+ int i=0,x=0,y=0;
+ uint32_t t;
+ Uint32 *p; /*pointer to Surface Pointer*/
+ 
+ /*set the pointer to the pixels of main screen surface*/
+ p=(Uint32*)surface->pixels;
+ /*and get the width and height of this surface*/
+ width=surface->w;
+ height=surface->h;
+ 
+ while(x<width)
+ {
+  i=x;
+  t=p[i];
+  y=0;
+  while(y<height-1)
+  {
+   p[i]=p[i+width]; i+=width;
+   y++;
+  }
+  p[i]=t;
+  x++;
+ }
+}
+
+
+
 /*
  This function writes a string but wraps the text to always fit the screen.
 */
@@ -426,7 +461,14 @@ int sdl_putstring_wrapped(const char *s)
   }
   if(cursor_y+main_font.char_height*main_font.char_scale>=height)
   {
-   /*sdl_clear();*/ /*call the function that clears the screen and resets the cursor x and y to 0;*/
+   if(0)
+   {
+    /*sdl_clear();*/ /*call the function that clears the screen and resets the cursor x and y to 0;*/
+   }
+   if(1)
+   {
+    
+   }
   }
   sdl_putchar(*p); /*print this character to the SDL window using a function I wrote*/
   putchar(*p);     /*print to stdout with libc putchar*/
