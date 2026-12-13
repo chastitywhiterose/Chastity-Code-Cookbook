@@ -1,4 +1,4 @@
-int teletype_demo_outro()
+int teletype_demo_intro()
 {
   sdl_clear();  /*clear the screen before we begin writing*/
 
@@ -19,7 +19,7 @@ int teletype_demo_outro()
  return 0;
 }
 
-int teletype_demo_intro()
+int teletype_demo_outro()
 {
   sdl_clear();  /*clear the screen before we begin writing*/
 
@@ -114,7 +114,7 @@ int teletype_demo_chastelib_count()
   putstr("\n");
   a+=1;
  }
- putstr("Output written with standard fwrite function\n");
+ putstr("chastelib test suite complete\n");
  /*end of chastelib count suite*/
 
   SDL_UpdateWindowSurface(window); /*update window to show the results*/

@@ -24,7 +24,6 @@ because it depends on them.
 
 int main(int argc, char **argv)
 {
- int x; /*variable to use for whatever I feel like*/
 
  if(SDL_Init(SDL_INIT_VIDEO))
  {
@@ -85,43 +84,17 @@ main_font.color=0xFFFFFF;
  below is an eight line test program to check if everything is correct!
  */
 
- if(1)
- {
-  sdl_clear();  /*clear the screen before we begin writing*/
-  x=putstr("Hello World\n"); /*draw a string of text to the surface*/
-  putstr("string length = ");
-  radix=10;
-  putint(x);
-  putstr("\nPress Esc to continue.\n");
-  SDL_UpdateWindowSurface(window); /*update window to show the results*/
-  sdl_wait_escape(); /*wait till escape key pressed*/
- }
- 
  /*now call a demo function I wrote*/
-
- teletype_demo_outro();
-
 
  teletype_demo_intro();
  teletype_demo_galatians();
-/* teletype_demo_chastelib_count();*/
- 
+ teletype_demo_chastelib_count();
+ teletype_demo_outro();
 
- 
  /*sdl_chastelib_test_suite();*/
  /*demo_galatians();*/
  /*demo_power2();*/
  /*demo_primes();*/
- 
- 
- 
- if(0)
- {
-  sdl_clear();  /*clear the screen before we begin writing*/
-  putstr("This program has ended\nPress Esc to close this window.\n");
-  SDL_UpdateWindowSurface(window); /*update window to show the results*/
-  sdl_wait_escape(); /*wait till escape key pressed*/
- }
  
  SDL_FreeSurface(main_font.surface); 
  SDL_DestroyWindow(window);
