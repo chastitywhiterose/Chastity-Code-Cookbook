@@ -1,3 +1,47 @@
+int teletype_demo_outro()
+{
+  sdl_clear();  /*clear the screen before we begin writing*/
+
+  cursor_left=main_font.char_scale*8;
+
+  main_font.char_scale=8; 
+
+  putstr("\nTeletype Program\n\n");
+
+  main_font.char_scale=4; 
+
+  putstr("Written by Chastity White Rose\n\n");
+  putstr("Using the C programming language and Simple DirectMedia Layer (SDL)\n");
+
+  SDL_UpdateWindowSurface(window); /*update window to show the results*/
+  sdl_wait_escape(); /*wait till escape key pressed*/
+
+ return 0;
+}
+
+int teletype_demo_intro()
+{
+  sdl_clear();  /*clear the screen before we begin writing*/
+
+  cursor_left=main_font.char_scale*8;
+
+  main_font.char_scale=8; 
+
+  putstr("\nHow it works:\n\n");
+
+  main_font.char_scale=4; 
+
+  putstr("The foundation for this program was chastelib. You have seen the four functions putstr, intstr, putint, and strint in most of my C and Assembly programs.\n\n");
+  putstr("However, there is no reason printing text should be limited only to operating system terminals.\n");
+  putstr("By writing my own graphics routines for a font drawing library, it is possible to use my love of text terminals but also turn the text into pictures and videos.\n");
+
+  SDL_UpdateWindowSurface(window); /*update window to show the results*/
+  sdl_wait_escape(); /*wait till escape key pressed*/
+
+ return 0;
+}
+
+
 int teletype_demo_galatians()
 {
   sdl_clear();  /*clear the screen before we begin writing*/

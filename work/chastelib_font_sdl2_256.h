@@ -397,10 +397,9 @@ void sdl_clear()
  putstring("\x1B[H"); /*reset terminal cursor to home*/
 }
 
-
-
 /*
 roll SDL surface pixels up by 1 pixel row
+pixels on top row become the pixels on the bottom row
 */
 void SDL_roll_up()
 {
@@ -425,7 +424,38 @@ void SDL_roll_up()
    p[i]=p[i+width]; i+=width;
    y++;
   }
-  p[i]=t;
+  p[i]=t; /*use this to make top pixels reappear at bottom*/
+  x++;
+ }
+}
+
+
+/*
+scroll SDL surface pixels up by 1 pixel row
+pixels on bottom row are set to a default color
+*/
+void SDL_scroll_up()
+{
+ int width,height;
+ int i=0,x=0,y=0;
+ Uint32 *p; /*pointer to Surface Pointer*/
+ 
+ /*set the pointer to the pixels of main screen surface*/
+ p=(Uint32*)surface->pixels;
+ /*and get the width and height of this surface*/
+ width=surface->w;
+ height=surface->h;
+ 
+ while(x<width)
+ {
+  i=x;
+  y=0;
+  while(y<height-1)
+  {
+   p[i]=p[i+width]; i+=width;
+   y++;
+  }
+  p[i]=0x000000;
   x++;
  }
 }
@@ -461,12 +491,27 @@ int sdl_putstring_wrapped(const char *s)
   }
   if(cursor_y+main_font.char_height*main_font.char_scale>=height)
   {
-   if(0)
+   if(0) /*enable this to erase the screen and start fresh at the top*/
    {
-    /*sdl_clear();*/ /*call the function that clears the screen and resets the cursor x and y to 0;*/
+    sdl_clear(); /*call the function that clears the screen and resets the cursor x and y to 0;*/
    }
-   if(1)
+   else /*scroll everything on the screen up and keep printing on the same page*/
    {
+    int x=main_font.char_height*main_font.char_scale; /*how many times to we need to scroll up*/
+    while(x>0)
+    {
+     SDL_scroll_up();
+     SDL_UpdateWindowSurface(window); /*update window to show the results*/
+     x--;
+    }
+
+   /*
+   fix the x and y cursor coordinates to keep printing from the bottom
+   this allows for infinite smooth animations of typing
+   */    
+   cursor_x=cursor_left;
+   cursor_y-=main_font.char_height*main_font.char_scale;
+   cursor_y-=line_spacing_pixels; /*subtract for line space between lines for readability*/
     
    }
   }

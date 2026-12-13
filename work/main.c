@@ -85,7 +85,7 @@ main_font.color=0xFFFFFF;
  below is an eight line test program to check if everything is correct!
  */
 
- if(0)
+ if(1)
  {
   sdl_clear();  /*clear the screen before we begin writing*/
   x=putstr("Hello World\n"); /*draw a string of text to the surface*/
@@ -98,9 +98,15 @@ main_font.color=0xFFFFFF;
  }
  
  /*now call a demo function I wrote*/
+
+ teletype_demo_outro();
+
+
+ teletype_demo_intro();
+ teletype_demo_galatians();
+/* teletype_demo_chastelib_count();*/
  
- teletype_demo_chastelib_count();
-/*teletype_demo_galatians();*/
+
  
  /*sdl_chastelib_test_suite();*/
  /*demo_galatians();*/
