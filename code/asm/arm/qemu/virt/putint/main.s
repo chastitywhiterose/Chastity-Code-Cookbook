@@ -91,8 +91,8 @@ mov x3,#1         //load current number of digits, always starts as 1
 ldr x1,=int_width //load x1 with address of width variable
 ldr x4,[x1]       //load int_width into x4 (x3 was skipped for a reason here)
 
-ldr x1, =int_end   //t1=address of terminating zero in string
-add x1, x1, #-1    //t1-- to go to lowest digit
+ldr x1, =int_end   //x1=address of terminating zero in string
+add x1, x1, #-1    //x1-- to go to lowest digit
 
 digits_start:
 
@@ -116,24 +116,29 @@ add x6, x6, -10
 add x6, x6, 0x41
 
 save_digit:
-sb t0, 0(t1)     #store byte from t0 at address t1
-beq s0, zero, intstr_end
-addi t1, t1, -1
-addi t3, t3, 1
-j digits_start
+
+strb w6, [x1] //store low byte of x6 to address x1
+cmp x0, #0    //compare x0 to 0
+b.eq intstr_end
+add x1, x1, #-1 //move to next digit index
+add x3, x3, #1  //add 1 to the int width
+b digits_start
 
 intstr_end:
 
-li t0, 0x30
+mov x6, #0x30 //ASCII '0' character
 prefix_zeros:
-bge t3, t4, end_zeros
-addi t1, t1, -1
-sb t0, 0(t1) # store byte from t0 at address t1
-addi t3, t3, 1
-j prefix_zeros
+cmp x3, x4     //have we met the minimum digits?
+b.ge end_zeros //if so, stop prefixing the zeros
+add x1, x1, #-1 //move to next digit index
+strb w6, [x1] //store low byte of x6 to address x1
+add x3, x3, #1  //add 1 to the int width
+b prefix_zeros
 end_zeros:
 
-mv s0, t1
+//now move string address from x1 to x0 
+//this is so that we can call putstr next
+mov x0, x1
 
 ret
 
