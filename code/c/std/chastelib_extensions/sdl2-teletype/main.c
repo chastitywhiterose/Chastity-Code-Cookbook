@@ -86,7 +86,9 @@ main_font.color=0xFFFFFF;
 
  /*now call a demo function I wrote*/
 
- teletype_demo_cat("makefile");
+ teletype_demo_intro();
+ teletype_demo_cat("LICENSE");
+ teletype_demo_outro();
  return 0;
 
  teletype_demo_intro();
