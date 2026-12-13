@@ -86,6 +86,9 @@ main_font.color=0xFFFFFF;
 
  /*now call a demo function I wrote*/
 
+ teletype_demo_cat("LICENSE");
+ return 0;
+
  teletype_demo_intro();
  teletype_demo_galatians();
  teletype_demo_chastelib_count();

@@ -122,3 +122,82 @@ int teletype_demo_chastelib_count()
 
  return 0;
 }
+
+
+
+
+char temp_string[0x1000];
+int read_count=0;
+char last_char=0;
+
+
+char *fgetstring(FILE *fp)
+{
+ char *s=temp_string,*p=s,c=0;
+ while( c!=' ' && c!='\n' && c!='\t')
+ {
+  read_count=fread(p,1,1,fp); /*read exactly 1 byte*/
+  if(read_count==0) /*if failed to read one byte, print EOF*/
+  {
+   *p=0; /*terminate this string with zero*/
+   return s; /*return the null string because there is nothing left to read*/
+   } 
+  c=*p; /*character equals the last character read*/
+  p++; /*increment the pointer to the next byte*/
+ }
+ last_char=c;
+ *--p=0; /*go back to last character (space,newline,tab) and replace with zero*/
+ read_count=p-s;
+ return s;
+}
+
+int teletype_demo_cat(char *filename)
+{
+ FILE *fp;
+ int ch;
+
+  sdl_clear();  /*clear the screen before we begin writing*/
+
+  cursor_left=main_font.char_scale*8;
+
+  main_font.char_scale=8; 
+
+  putstr(filename);
+  putstr("\n");
+
+  main_font.char_scale=4; 
+
+  fp = fopen(filename, "r");
+  if (!fp)
+  {
+   perror("fopen");
+   return 0;
+  }
+/*
+  while((ch = fgetc(fp)) != EOF)
+  {
+   sdl_putchar(ch);
+   putchar(ch);
+  }
+  */
+  
+  read_count=1;
+  while(read_count)
+  {
+   fgetstring(fp);
+   putstr(temp_string);
+  }
+
+  if(ferror(fp))
+  {
+   perror("fgetc");
+  }
+
+  fclose(fp);
+
+  SDL_UpdateWindowSurface(window); /*update window to show the results*/
+  sdl_wait_escape(); /*wait till escape key pressed*/
+
+ return 0;
+}
+
