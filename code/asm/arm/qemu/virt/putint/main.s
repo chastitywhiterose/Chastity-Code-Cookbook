@@ -45,6 +45,10 @@ bl putstr //branch and link to putstr
 ldr x0,=string0
 bl putstr //branch and link to putstr
 
+mov x0,#10
+ldr x1,=radix     //load x1 with address of radix variable
+str x0,[x1]       //save the new radix
+
 mov x0,1987
 bl putint
 bl putline
@@ -66,7 +70,7 @@ putstr_loop_beg:
 ldrb w3,[x2] //Load Register Byte
 add x2,x2,#1 //add 1 to our string index
 cbz w3, putstr_loop_end //Compare and Branch on Zero byte read last
-str     w3, [x1]
+strb w3, [x1]
 b putstr_loop_beg  //jump to start of the loop
 putstr_loop_end:
 
@@ -168,19 +172,29 @@ ret
 # the putline function prints a newline to standard output
 
 putline:
-
 add sp,sp, #-16    //subtract 16 from stack pointer
 str lr, [sp]       //store lr at address of sp
 str x0, [sp,8]     //store x0 at address of sp+8
-
 ldr x0, =line
 bl putstr
-
 ldr lr, [sp]       //load lr from address of sp
 ldr x0, [sp,#8]    //load x0 from address of sp+8
 add sp,sp, #16     //add 16 to stack pointer
-
 ret
+
+# the putspace function prints a space to standard output
+
+putspace:
+add sp,sp, #-16    //subtract 16 from stack pointer
+str lr, [sp]       //store lr at address of sp
+str x0, [sp,8]     //store x0 at address of sp+8
+ldr x0, =space
+bl putstr
+ldr lr, [sp]       //load lr from address of sp
+ldr x0, [sp,#8]    //load x0 from address of sp+8
+add sp,sp, #16     //add 16 to stack pointer
+ret
+
 
 .section .rodata
 
