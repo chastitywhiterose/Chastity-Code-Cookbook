@@ -96,23 +96,24 @@ add x1, x1, #-1    //t1-- to go to lowest digit
 
 digits_start:
 
-remu t0, s0, t2  #t0=remainder of the previous division
-divu s0, s0, t2  #s0=s0/t2 (divide s0 by the radix value in t2)
+udiv x5, x0, x2        // x5 = x0 / x2 (quotient)
+msub x6, x5, x2, x0    // x6 = x0-(x5*x2)  (remainder)
+mov x0, x5             //copy the quotient back to x0
+//x6 is now remainder and transformed into the character digits_start
 
-li t5, 10        #load t5 with 10 because RISC-V does not allow constants for branches
-
-blt t0, t5, decimal_digit
-bge t0, t5, hexadecimal_digit
+cmp x6, #10 //compare remainder to ten
+b.lt decimal_digit
+b.ge hexadecimal_digit
 
 decimal_digit:   #we go here if it is only a digit 0 to 9
 
-addi t0, t0, 0x30
+add x6, x6, #0x30
 
-j save_digit
+b save_digit
 
 hexadecimal_digit:
-addi t0, t0, -10
-addi t0, t0, 0x41
+add x6, x6, -10
+add x6, x6, 0x41
 
 save_digit:
 sb t0, 0(t1)     #store byte from t0 at address t1
