@@ -65,6 +65,6 @@ string0: .asciz "Hello, World of ARM Assembly!\n"
 string1: .asciz "The putstr function is written!\n"
 
 .section .bss
-    .align 16
-    .space 0x4000               // Reserve 16 KB for stack
+.align 16
+.space 0x4000               // Reserve 16 KB for stack
 stack_top:
