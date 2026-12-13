@@ -37,7 +37,11 @@ halt:
     b       halt
 
 putstr:
-    
+
+add sp,sp, #-16     //subtract 16 from stack pointer
+str x1, [sp]        //store x1 at address of sp
+str x2, [sp,8]      //store x1 at address of sp+8
+
 mov x2,x0           //mov x0 to x2 for string pointer
 ldr x1, =0x09000000 //load x1 with UART address (0x09000000)
 
@@ -48,6 +52,11 @@ cbz w3, putstr_loop_end //Compare and Branch on Zero byte read last
 str     w3, [x1]
 b putstr_loop_beg  //jump to start of the loop
 putstr_loop_end:
+
+ldr x1, [sp]        //load x1 from address of sp
+ldr x2, [sp,8]      //load x2 from address of sp+8
+add sp,sp, #-16     //add 16 to stack pointer
+
 ret
 
 .section .rodata
