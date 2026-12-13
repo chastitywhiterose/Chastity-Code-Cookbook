@@ -426,7 +426,7 @@ int sdl_putstring_wrapped(const char *s)
   }
   if(cursor_y+main_font.char_height*main_font.char_scale>=height)
   {
-   sdl_clear(); /*call the function that clears the screen and resets the cursor x and y to 0;*/
+   /*sdl_clear();*/ /*call the function that clears the screen and resets the cursor x and y to 0;*/
   }
   sdl_putchar(*p); /*print this character to the SDL window using a function I wrote*/
   putchar(*p);     /*print to stdout with libc putchar*/
