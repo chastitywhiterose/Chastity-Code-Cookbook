@@ -1,3 +1,14 @@
+.section .data //readable and writable data
+
+//These variables are used by the intstr function to convert an integer to a string
+//and what radix should be used as well as the width (how many leading zeros)
+
+int_string: .space 64 //reserve space for up to 64 bits if printed in binary
+int_end: .byte 0 //the terminating zero of the integer string
+.balign 8
+radix: .quad 2   //the radix the number will be shown in
+int_width: .quad 1 //one digit by default
+
 .section .text
 .global _start
 
@@ -61,6 +72,73 @@ ldr x2, [sp,#8]     //load x2 from address of sp+8
 add sp,sp, #16     //add 16 to stack pointer
 
 ret
+
+
+
+
+
+# The intstr function does several things at once and is the foundation for all integer output.
+# It uses the global radix variable to know which radix or number base to use when turning the integer to a string
+# It also uses the global int_width variable to determine how many leading zeros should be used for the string
+# The purpose of this is to make numbers look good when lined up when they are printed in a list.
+# radices 2 to 36 are supported. Digits higher than 9 will be capital letters
+
+intstr:
+
+ldr x1,=radix     //load x1 with address of radix variable
+ldr x2,[x1]       //load the radix into x2
+mov x3,#1         //load current number of digits, always starts as 1
+ldr x1,=int_width //load x1 with address of width variable
+ldr x4,[x1]       //load int_width into x4 (x3 was skipped for a reason here)
+
+ldr x1, =int_end   //t1=address of terminating zero in string
+add x1, x1, #-1    //t1-- to go to lowest digit
+
+digits_start:
+
+remu t0, s0, t2  #t0=remainder of the previous division
+divu s0, s0, t2  #s0=s0/t2 (divide s0 by the radix value in t2)
+
+li t5, 10        #load t5 with 10 because RISC-V does not allow constants for branches
+
+blt t0, t5, decimal_digit
+bge t0, t5, hexadecimal_digit
+
+decimal_digit:   #we go here if it is only a digit 0 to 9
+
+addi t0, t0, 0x30
+
+j save_digit
+
+hexadecimal_digit:
+addi t0, t0, -10
+addi t0, t0, 0x41
+
+save_digit:
+sb t0, 0(t1)     #store byte from t0 at address t1
+beq s0, zero, intstr_end
+addi t1, t1, -1
+addi t3, t3, 1
+j digits_start
+
+intstr_end:
+
+li t0, 0x30
+prefix_zeros:
+bge t3, t4, end_zeros
+addi t1, t1, -1
+sb t0, 0(t1) # store byte from t0 at address t1
+addi t3, t3, 1
+j prefix_zeros
+end_zeros:
+
+mv s0, t1
+
+ret
+
+
+
+
 
 putint:
 
