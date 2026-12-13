@@ -38,7 +38,8 @@ halt:
 
 .section .rodata
 message:
-    .asciz "Hello, World of ARM Assembly!\n"
+.asciz "Hello, World of ARM Assembly!\n"
+.asciz "The putstr function is written!\n"
 
 .section .bss
     .align 16
