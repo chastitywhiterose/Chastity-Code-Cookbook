@@ -22,24 +22,38 @@ master_core:
 ldr x0, =stack_top //assign stack to valid location in .bss section.
 mov sp, x0
 
-    // 3. Print string to PL011 UART (0x09000000)
-    ldr     x1, =0x09000000
-    ldr     x2, =message
+//now the program begins
+main:
 
-print_loop:
-    ldrb    w3, [x2], #1
-    cbz     w3, halt
-    str     w3, [x1]
-    b       print_loop
+ldr x0,=string0
+bl putstr //branch and link to putstr
+ldr x0,=string1
+bl putstr //branch and link to putstr
+ldr x0,=string0
+bl putstr //branch and link to putstr
 
 halt:
     wfe
     b       halt
 
+putstr:
+    
+mov x2,x0           //mov x0 to x2 for string pointer
+ldr x1, =0x09000000 //load x1 with UART address (0x09000000)
+
+putstr_loop_beg:
+ldrb w3,[x2] //Load Register Byte
+add x2,x2,#1 //add 1 to our string index
+cbz w3, putstr_loop_end //Compare and Branch on Zero byte read last
+str     w3, [x1]
+b putstr_loop_beg  //jump to start of the loop
+putstr_loop_end:
+ret
+
 .section .rodata
-message:
-.asciz "Hello, World of ARM Assembly!\n"
-.asciz "The putstr function is written!\n"
+
+string0: .asciz "Hello, World of ARM Assembly!\n"
+string1: .asciz "The putstr function is written!\n"
 
 .section .bss
     .align 16
