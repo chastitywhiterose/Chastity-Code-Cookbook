@@ -54,7 +54,7 @@ b putstr_loop_beg  //jump to start of the loop
 putstr_loop_end:
 
 ldr x1, [sp]        //load x1 from address of sp
-ldr x2, [sp,8]      //load x2 from address of sp+8
+ldr x2, [sp,#8]      //load x2 from address of sp+8
 add sp,sp, #-16     //add 16 to stack pointer
 
 ret
