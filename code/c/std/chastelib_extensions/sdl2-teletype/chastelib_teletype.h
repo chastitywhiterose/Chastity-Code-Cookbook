@@ -131,10 +131,10 @@ int read_count=0;
 char last_char=0;
 
 
-char *fgetstring(FILE *fp)
+char *fgetline(FILE *fp)
 {
  char *s=temp_string,*p=s,c=0;
- while( c!=' ' && c!='\n' && c!='\t')
+ while(c!='\n')
  {
   read_count=fread(p,1,1,fp); /*read exactly 1 byte*/
   if(read_count==0) /*if failed to read one byte, print EOF*/
@@ -154,18 +154,22 @@ char *fgetstring(FILE *fp)
 int teletype_demo_cat(char *filename)
 {
  FILE *fp;
- int ch;
+ 
+ radix=10;
+ int_width=1;
 
+
+  cursor_left=main_font.char_width*main_font.char_scale;
   sdl_clear();  /*clear the screen before we begin writing*/
 
-  cursor_left=main_font.char_scale*8;
 
   main_font.char_scale=8; 
 
+  putstr(" ");
   putstr(filename);
   putstr("\n");
 
-  main_font.char_scale=4; 
+  main_font.char_scale=2; 
 
   fp = fopen(filename, "r");
   if (!fp)
@@ -173,25 +177,26 @@ int teletype_demo_cat(char *filename)
    perror("fopen");
    return 0;
   }
-/*
-  while((ch = fgetc(fp)) != EOF)
-  {
-   sdl_putchar(ch);
-   putchar(ch);
-  }
-  */
-  
-  read_count=1;
-  while(read_count)
-  {
-   fgetstring(fp);
-   putstr(temp_string);
-  }
 
+  while(1)
+  {
+   fgetline(fp);
+   putstr(temp_string);
+   /*putint(read_count);*/
+   putstr("\n");
+   
   if(ferror(fp))
   {
    perror("fgetc");
   }
+  else if (feof(fp))
+  {
+   puts("End of file is reached successfully");
+   break;
+  }
+   
+  }
+
 
   fclose(fp);
 

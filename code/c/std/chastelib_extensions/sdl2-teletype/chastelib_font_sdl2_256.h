@@ -544,6 +544,10 @@ void sdl_wait_escape()
    {
     if(e.key.keysym.sym==SDLK_ESCAPE){loop=0;}
    }
+   if(e.type == SDL_KEYDOWN /*&& e.key.repeat==0*/)
+   {
+    if(e.key.keysym.sym==SDLK_q){loop=0;}
+   }
   }
  }
 }
