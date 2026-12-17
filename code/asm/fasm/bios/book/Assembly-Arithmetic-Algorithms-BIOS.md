@@ -804,3 +804,5 @@ We also have a few functions which can request input from the user via the keybo
 But we don't have a filesystem. That is okay because this is a toy OS for playing around. What we have instead is a bootable hard disk that can access all the memory available to the machine in 16-bit mode.
 
 If you look at the boot loader, you will see that I requested the interrupt to load 31 sectors. Technically the program only has one additional sector to load in this program because it is less that 1024 bytes(a kilobyte).
+
+If you do the math, 31 times 512 bytes is 15872. If we also count the boot sector of the first 512 bytes, we have a total program limit of 32 times 512 or 16384 bytes. That means 16 kilobytes of code and data we can add into this program. I don't expect it to get bigger than that, but it would even be safe to add more sectors and still fit within the 64 kilobyte memory limit.
