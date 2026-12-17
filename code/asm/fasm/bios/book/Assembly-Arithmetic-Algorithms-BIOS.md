@@ -671,7 +671,7 @@ The getline function is designed to get a line of text from the user and print t
 
 The following program will include all 3 of the previous function files as well as the functions included in chapters 1 through 3.
 
-# main.asm
+## main.asm
 
 ```
 org 0x7C00
