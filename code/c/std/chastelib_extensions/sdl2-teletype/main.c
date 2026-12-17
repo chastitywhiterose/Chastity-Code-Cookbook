@@ -39,10 +39,9 @@ int main(int argc, char **argv)
  
  /*load the font from the PBM file with my custom function in chastelib_format_pbm.h*/
  
- /*main_font=chaste_font_load_pbm("./font/256chars.pbm");*/
+ main_font=chaste_font_load_pbm("./font/256chars.pbm");
  
- main_font=chaste_font_load_pbm("./font/biosfont.pbm");
-return 0;
+ /*main_font=chaste_font_load_pbm("./font/biosfont.pbm");*/
  
 /*
  the next step is choosing a rendering function for each character

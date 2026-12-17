@@ -157,19 +157,21 @@ int teletype_demo_cat(char *filename)
  
  radix=10;
  int_width=1;
-
-
-  cursor_left=main_font.char_width*main_font.char_scale;
+ 
   sdl_clear();  /*clear the screen before we begin writing*/
 
-
+  /*set position for the title of the file*/
   main_font.char_scale=8; 
+  cursor_left=(width-(strlen(filename)*main_font.char_width*main_font.char_scale))/2;
+  cursor_x=cursor_left;
 
-  putstr(" ");
   putstr(filename);
   putstr("\n");
-
+  
+  /*set the left cursor default for main text*/
   main_font.char_scale=2; 
+  cursor_left=main_font.char_width*main_font.char_scale;
+  cursor_x=cursor_left;
 
   fp = fopen(filename, "r");
   if (!fp)
