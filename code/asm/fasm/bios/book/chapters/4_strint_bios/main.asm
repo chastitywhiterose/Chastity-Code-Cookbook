@@ -16,20 +16,18 @@ mov cl , 0x02 ; Start Reading from Second sector(Sector just after boot sector)
 int 0x13      ; Bios Interrupt Relating to Disk functions
 
 loop0:
-call getchar
-call putint
+;call getchar
+;call putint
 
-cmp al,0x20 ;check if al is in printable range
-jb not_char ;if not then jump to not_char label
-cmp al,0x7E 
-ja not_char
+;mov ax, buf
+;call putint
 
-call putspace
-call putchar ;print the character if it is in the range 0x20 to 0x7E
-
-not_char:    ;jump here if character is outside range to print
-
+call getline
 call putline
+
+call putstring
+call putline
+
 jmp loop0
 
 string0 db 'BIOS Keyboard Input Program',0xD,0xA,0
@@ -46,5 +44,6 @@ db 510-($-$$) dup 0 ;same as -> times 510-($-$$) db 0
 dw 0xAA55 ;mark disk as boot sector
 
 include 'getchar-bios.asm'
-;include 'getstring-bios.asm'
+include 'getstring-bios.asm'
+include 'getline-bios.asm'
 

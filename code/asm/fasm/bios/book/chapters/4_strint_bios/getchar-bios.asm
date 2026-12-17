@@ -20,6 +20,5 @@ getchar:
 mov ah,0 ;function 0 of next interrupt
 int 0x16 ;interrupt for keyboard input
 mov [last_char],al
-mov al,[last_char] ;set lowest part of ax to key read
 
 ret

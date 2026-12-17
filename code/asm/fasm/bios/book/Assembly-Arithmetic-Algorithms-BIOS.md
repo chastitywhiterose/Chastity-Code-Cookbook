@@ -480,5 +480,18 @@ Unlike modern operating systems like Linux or Windows, input is not automaticall
 
 The presence of keyboard input can be wonderful for designing more complex programs, but there is something special that must be done as soon as programs start requiring more space than the default 512 sector which is loaded into the BIOS at the boot of a computer or emulator. In the next chapter, I will explain what can be done to load more data from a disk.
 
-Chapter 4: Expanding the Boot Program
+# Chapter 4: Expanding the Boot Program
+
+So far, the functions I have provide for boot sector programs have been very small. However, in this chapter, I will intentionally be including functions after the boot sector. Beyond the first 512 bytes, the emulator will not automatically load any data on the disk.
+
+
+Fortunately, another author has generously provided me some boot sector code that loads as much data from the boot disk as I need.
+
+In the "Making A Boot Loader" section of the book: "Developing a Computer Operating System from Scratch", the author TINU TOM uses another BIOS interrupt to load more data from the disk.
+
+That book is available at https://leanpub.com/OS-DEV
+
+The difference between TINU TOM's book and mine is that he loads data from the disk and then switches to 32-bit protected mode. He then proceeds to construct an operating system in C, which I am not interested in.
+
+In this chapter, I use a modified version of his boot code and load several new functions into a new program which asks the user to enter a string of text and then tells the user whether the string is a valid number or not.
 

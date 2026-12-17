@@ -13,14 +13,11 @@
 
 getstring:
 
-mov bx,buf       ;address to store the bytes
+mov bx,buf        ;address to store the bytes
 
 getstring_chars:
 
 call getchar      ;reads one character and stores in al register
-cmp [count],1     ;was 1 character read?
-jnz getstring_end ;if not, then end this loop
-
 mov [bx],al       ;mov last character read into buffer
 
 ;check if this character is in the proper range to be part of the string
@@ -31,6 +28,7 @@ cmp al,0x7E       ;compare with 0x7E (tilde)
 ja getstring_end  ;jump if above to getstring_end label
 
 ;if neither jump happened, keep the character and
+call putchar        ;print the character that was typed
 inc bx              ;increment address where next byte is stored
 jmp getstring_chars ;jump back to start of loop and keep reading
 
