@@ -474,8 +474,11 @@ Here is a sample output that results if I run the program and enter my name: "Ch
 1265 e
 ```
 
-One of the unique things about using this interrupt to get input from the keyboard is that it does not wait until you hit the enter key before it gives to instant feedback.
+One of the unique things about using this interrupt to get input from the keyboard is that it does not wait until you hit the enter key before it gives you instant feedback.
 
 Unlike modern operating systems like Linux or Windows, input is not automatically line buffered. This makes it possible to design small text based games or applications where pressing a specific key results in a certain action happening in the program.
 
 The presence of keyboard input can be wonderful for designing more complex programs, but there is something special that must be done as soon as programs start requiring more space than the default 512 sector which is loaded into the BIOS at the boot of a computer or emulator. In the next chapter, I will explain what can be done to load more data from a disk.
+
+Chapter 4: Expanding the Boot Program
+
