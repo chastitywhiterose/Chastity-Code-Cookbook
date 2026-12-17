@@ -7,8 +7,7 @@ mov word[radix],16    ;choose radix for integer output!
 mov word[int_width],4 ;minimum width of digits
 
 loop0:
-mov ah,0 ;function 0 of next interrupt
-int 0x16 ;interrupt for keyboard input
+call getchar
 call putint
 
 cmp al,0x20 ;check if al is in printable range
@@ -26,6 +25,7 @@ jmp loop0
 
 string0 db 'BIOS Keyboard Input Program',0xD,0xA,0
 
+;output related functions, each in their own separate file
 include 'putstring-bios.asm'
 include 'intstr.asm'
 include 'putint.asm'
@@ -33,8 +33,9 @@ include 'putline.asm'
 include 'putchar.asm'
 include 'putspace.asm'
 
-include 'getstring-bios.asm'
-
 db 510-($-$$) dup 0 ;same as -> times 510-($-$$) db 0
 dw 0xAA55 ;mark disk as boot sector
+
+include 'getchar-bios.asm'
+;include 'getstring-bios.asm'
 
