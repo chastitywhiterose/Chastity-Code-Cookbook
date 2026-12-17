@@ -3,47 +3,75 @@ org 0x7C00
 main:
 mov ax,string0
 call putstring
-mov word[radix],16    ;choose radix for integer output!
-mov word[int_width],4 ;minimum width of digits
+mov word[radix],10    ;choose radix for integer output!
+mov word[int_width],1 ;minimum width of digits
 
 ;Boot Loader
 mov bx,0x7E00 ; Memory offset to which kernel will be loaded
 mov ah,0x02   ; Bios Read Sector Function
-mov al,30     ; No. of sectors to read(512 bytes per sector)
-mov ch , 0x00 ; Select Cylinder 0 from harddisk
-mov dh , 0x00 ; Select head 0 from hard disk
-mov cl , 0x02 ; Start Reading from Second sector(Sector just after boot sector)
+mov al,31     ; No. of sectors to read(512 bytes per sector)
+mov ch,0x00   ; Select Cylinder 0 from harddisk
+mov dh,0x00   ; Select head 0 from hard disk
+mov cl,0x02   ; Start Reading from Second sector(Sector just after boot sector)
 int 0x13      ; Bios Interrupt Relating to Disk functions
 
 loop0:
-;call getchar
-;call putint
 
-;mov ax, buf
-;call putint
+mov ax,prompt
+call putstring
 
 call getline
 call putline
 
+mov ax,string2
 call putstring
+mov ax,buf
+call putstring
+call putline
+
+mov ax,string3
+call putstring
+mov ax,[count]
+call putint
+call putline
+
+;test the string for a valid number
+mov ax,buf
+call strint
+cmp byte[strint_error],0
+jnz loop0 ;restart the loop and ignore on error
+mov bx,ax ;otherwise, save it in bx temporarily
+
+;if there was no error in strint function
+;print the number returned from it
+mov ax,string4
+call putstring
+mov ax,bx
+call putint
 call putline
 
 jmp loop0
 
 string0 db 'BIOS Keyboard Input Program',0xD,0xA,0
+string1 db 'Enter a line of text:',0xD,0xA,0
+string2 db 'string: ',0
+string3 db 'length: ',0
+string4 db 'strint: ',0
+prompt  db '->',0
 
-;output related functions, each in their own separate file
+;output and conversion related functions
+;each function is in a separate file
 include 'putstring-bios.asm'
 include 'intstr.asm'
 include 'putint.asm'
 include 'putline.asm'
 include 'putchar.asm'
 include 'putspace.asm'
+include 'strint.asm'
 
 db 510-($-$$) dup 0 ;same as -> times 510-($-$$) db 0
 dw 0xAA55 ;mark disk as boot sector
 
+;These header files are included after the bootloader!
 include 'getchar-bios.asm'
-include 'getstring-bios.asm'
 include 'getline-bios.asm'
-
