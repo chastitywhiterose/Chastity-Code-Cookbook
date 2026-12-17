@@ -666,3 +666,141 @@ mov ax,buf ;mov the buffer address to ax for returning the string
 
 ret
 ```
+
+The getline function is designed to get a line of text from the user and print the characters as they are typed. It does not allow for erasing characters with backspace, however, because I designed it as a quick test of input and it is not very advanced.
+
+The following program will include all 3 of the previous function files as well as the functions included in chapters 1 through 3.
+
+# main.asm
+
+```
+org 0x7C00
+
+main:
+
+;ChasteOS Boot Loader
+mov bx,0x7E00 ; Memory offset to which kernel will be loaded
+mov ah,0x02   ; Bios Read Sector Function
+mov al,31     ; No. of sectors to read(512 bytes per sector)
+mov ch,0x00   ; Select Cylinder 0 from harddisk
+mov dh,0x00   ; Select head 0 from hard disk
+mov cl,0x02   ; Start Reading from Second sector(Sector just after boot sector)
+int 0x13      ; Bios Interrupt Relating to Disk functions
+
+mov ax,ostitle
+call putstring
+
+mov ax,string0
+call putstring
+mov word[radix],10    ;choose radix for integer output!
+mov word[int_width],1 ;minimum width of digits
+
+loop0:
+
+mov ax,prompt
+call putstring
+
+call getline
+call putline
+
+mov ax,string2
+call putstring
+mov ax,buf
+call putstring
+call putline
+
+mov ax,string3
+call putstring
+mov ax,[count]
+call putint
+call putline
+
+;test the string for a valid number
+mov ax,buf
+call strint
+cmp byte[strint_error],0
+jnz loop0 ;restart the loop and ignore on error
+mov bx,ax ;otherwise, save it in bx temporarily
+
+;if there was no error in strint function
+;print the number returned from it
+mov ax,string4
+call putstring
+mov ax,bx
+call putint
+call putline
+
+jmp loop0
+
+ostitle db 'Chaste Operating System',0xD,0xA,0
+string0 db 'BIOS Keyboard Input Program',0xD,0xA,0
+string1 db 'Enter a line of text:',0xD,0xA,0
+string2 db 'string: ',0
+string3 db 'length: ',0
+string4 db 'strint: ',0
+prompt  db '->',0
+
+;output and conversion related functions
+;each function is in a separate file
+include 'putstring-bios.asm'
+include 'intstr.asm'
+include 'putint.asm'
+include 'putline.asm'
+include 'putchar.asm'
+include 'putspace.asm'
+include 'strint.asm'
+
+db 510-($-$$) dup 0 ;same as -> times 510-($-$$) db 0
+dw 0xAA55 ;mark disk as boot sector
+
+;These header files are included after the bootloader!
+include 'getchar-bios.asm'
+include 'getline-bios.asm'
+```
+
+Because some of the function header files are included after the boot sector marked by 0xAA55 as a valid boot sector, the main function begins with a short bootloader of an interrupt to load more data from the disk. The program then prints some messages and then enters an infinite loop which keeps asking the user to input text. Every time you enter a line of text and hit enter, it will repeat what the string is and tell you how many characters long it was. In the case of a valid number, it will also print the result.
+
+## Example Input and Output
+
+The make it clearer what the program does, here is a test file I did to show you exactly how it works.
+
+```
+Booting from Hard Disk...
+Chaste Operating System
+BIOS Keyboard Input Program
+->Chandler
+string: Chandler
+length: 8
+->Isaac
+string: Isaac
+length: 5
+->Klebs
+string: Klebs
+length: 5
+->Chastity
+string: Chastity
+length: 8
+->White
+string: White
+length: 5
+->Rose
+string: Rose
+length: 4
+->I am the Vegan Virgin
+string: I am the Vegan Virgin
+length: 21
+->1987
+string: 1987
+length: 4
+strint: 1987
+```
+
+## The Basic Elements of an OS
+
+I know it may not seem like a lot, but by the time you understand everything in this chapter, you can do almost anything. At this point, all four of my core functions: putstring, intstr, putint, and strint are included and compatible with booting from a 16 bit BIOS on a Intel machine.
+
+We also have a few functions which can request input from the user via the keyboard. Using these, we can theoretically construct multiple programs and then allow the user to switch between them.
+
+But we don't have a filesystem. That is okay because this is a toy OS for playing around. What we have instead is a bootable hard disk that can access all the memory available to the machine in 16-bit mode.
+
+If you look at the boot loader, you will see that I requested the interrupt to load 31 sectors. Technically the program only has one additional sector to load in this program because it is less that 1024 bytes(a kilobyte).

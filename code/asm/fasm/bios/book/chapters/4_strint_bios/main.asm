@@ -1,12 +1,8 @@
 org 0x7C00
 
 main:
-mov ax,string0
-call putstring
-mov word[radix],10    ;choose radix for integer output!
-mov word[int_width],1 ;minimum width of digits
 
-;Boot Loader
+;ChasteOS Boot Loader
 mov bx,0x7E00 ; Memory offset to which kernel will be loaded
 mov ah,0x02   ; Bios Read Sector Function
 mov al,31     ; No. of sectors to read(512 bytes per sector)
@@ -14,6 +10,14 @@ mov ch,0x00   ; Select Cylinder 0 from harddisk
 mov dh,0x00   ; Select head 0 from hard disk
 mov cl,0x02   ; Start Reading from Second sector(Sector just after boot sector)
 int 0x13      ; Bios Interrupt Relating to Disk functions
+
+mov ax,ostitle
+call putstring
+
+mov ax,string0
+call putstring
+mov word[radix],10    ;choose radix for integer output!
+mov word[int_width],1 ;minimum width of digits
 
 loop0:
 
@@ -52,6 +56,7 @@ call putline
 
 jmp loop0
 
+ostitle db 'Chaste Operating System',0xD,0xA,0
 string0 db 'BIOS Keyboard Input Program',0xD,0xA,0
 string1 db 'Enter a line of text:',0xD,0xA,0
 string2 db 'string: ',0
