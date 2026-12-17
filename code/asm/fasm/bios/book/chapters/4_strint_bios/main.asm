@@ -6,6 +6,15 @@ call putstring
 mov word[radix],16    ;choose radix for integer output!
 mov word[int_width],4 ;minimum width of digits
 
+;Boot Loader
+mov bx,0x7E00 ; Memory offset to which kernel will be loaded
+mov ah,0x02   ; Bios Read Sector Function
+mov al,30     ; No. of sectors to read(512 bytes per sector)
+mov ch , 0x00 ; Select Cylinder 0 from harddisk
+mov dh , 0x00 ; Select head 0 from hard disk
+mov cl , 0x02 ; Start Reading from Second sector(Sector just after boot sector)
+int 0x13      ; Bios Interrupt Relating to Disk functions
+
 loop0:
 call getchar
 call putint
