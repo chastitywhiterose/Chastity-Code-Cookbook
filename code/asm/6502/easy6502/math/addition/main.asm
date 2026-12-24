@@ -12,23 +12,25 @@ STA $00
 STX $01
 STY $02
 
-;next clear the carry flag
-;so future addition is correct
-CLC
-
 ;Load A Register (Accumulator) with Zero
 ;Same for X and Y registers just for fun
 LDA #$00
 LDX #$00
 LDY #$00
 
+;next clear the carry flag
+;so future addition is correct
+CLC
+
 ;Add each of these memory locations to A Register
 ADC $00
 ADC $01
 ADC $02
 
+;The end result should be A=$0F which is 15 decimal
+;because 3+5+7=15
 
-;This is a 6502 source file from Easy6502 by skilldrick
+;This is a 6502 source file for Easy6502 by skilldrick
 ;https://skilldrick.github.io/easy6502/
 
 ;This same tool is also available here:
