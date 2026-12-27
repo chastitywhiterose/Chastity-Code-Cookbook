@@ -65,9 +65,9 @@ radix dq 2     ;radix or base for integer output. 2=binary, 8=octal, 10=decimal,
 int_width dq 8 ;default width of integers. Extra zeros prefixed if more than 1
 
 ;this function creates a string of the integer in rax
-;it uses the above radix variable to determine base from 2 to 36
-;it then loads rax with the address of the string
-;this means that it can be used with the putstring function
+;it uses the global radix variable to determine base
+;from 2 to 36 and then loads rax with the string address
+;so it is ready be used with the putstring function
 
 intstr:
 

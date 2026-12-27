@@ -1,0 +1,355 @@
+
+main.o:     file format elf64-x86-64
+
+
+Disassembly of section .data:
+
+0000000000000000 <string0>:
+   0:	63 68 61             	movsxd 0x61(%rax),%ebp
+   3:	73 74                	jae    79 <int_string+0x3c>
+   5:	65 6c                	gs insb (%dx),%es:(%rdi)
+   7:	69 62 20 74 65 73 74 	imul   $0x74736574,0x20(%rdx),%esp
+   e:	20 73 75             	and    %dh,0x75(%rbx)
+  11:	69 74 65 20 66 6f 72 	imul   $0x20726f66,0x20(%rbp,%riz,2),%esi
+  18:	20 
+  19:	49 6e                	rex.WB outsb %ds:(%rsi),(%dx)
+  1b:	74 65                	je     82 <radix+0x4>
+  1d:	6c                   	insb   (%dx),%es:(%rdi)
+  1e:	20 36                	and    %dh,(%rsi)
+  20:	34 2d                	xor    $0x2d,%al
+  22:	62                   	(bad)
+  23:	69 74 20 41 73 73 65 	imul   $0x6d657373,0x41(%rax,%riz,1),%esi
+  2a:	6d 
+  2b:	62                   	(bad)
+  2c:	6c                   	insb   (%dx),%es:(%rdi)
+  2d:	79 20                	jns    4f <int_string+0x12>
+  2f:	6f                   	outsl  %ds:(%rsi),(%dx)
+  30:	6e                   	outsb  %ds:(%rsi),(%dx)
+  31:	20 4c 69 6e          	and    %cl,0x6e(%rcx,%rbp,2)
+  35:	75 78                	jne    af <line+0x1d>
+  37:	0a 00                	or     (%rax),%al
+
+0000000000000039 <input_string_int>:
+  39:	31 30                	xor    %esi,(%rax)
+  3b:	30 00                	xor    %al,(%rax)
+
+000000000000003d <int_string>:
+  3d:	3f                   	(bad)
+  3e:	3f                   	(bad)
+  3f:	3f                   	(bad)
+  40:	3f                   	(bad)
+  41:	3f                   	(bad)
+  42:	3f                   	(bad)
+  43:	3f                   	(bad)
+  44:	3f                   	(bad)
+  45:	3f                   	(bad)
+  46:	3f                   	(bad)
+  47:	3f                   	(bad)
+  48:	3f                   	(bad)
+  49:	3f                   	(bad)
+  4a:	3f                   	(bad)
+  4b:	3f                   	(bad)
+  4c:	3f                   	(bad)
+  4d:	3f                   	(bad)
+  4e:	3f                   	(bad)
+  4f:	3f                   	(bad)
+  50:	3f                   	(bad)
+  51:	3f                   	(bad)
+  52:	3f                   	(bad)
+  53:	3f                   	(bad)
+  54:	3f                   	(bad)
+  55:	3f                   	(bad)
+  56:	3f                   	(bad)
+  57:	3f                   	(bad)
+  58:	3f                   	(bad)
+  59:	3f                   	(bad)
+  5a:	3f                   	(bad)
+  5b:	3f                   	(bad)
+  5c:	3f                   	(bad)
+  5d:	3f                   	(bad)
+  5e:	3f                   	(bad)
+  5f:	3f                   	(bad)
+  60:	3f                   	(bad)
+  61:	3f                   	(bad)
+  62:	3f                   	(bad)
+  63:	3f                   	(bad)
+  64:	3f                   	(bad)
+  65:	3f                   	(bad)
+  66:	3f                   	(bad)
+  67:	3f                   	(bad)
+  68:	3f                   	(bad)
+  69:	3f                   	(bad)
+  6a:	3f                   	(bad)
+  6b:	3f                   	(bad)
+  6c:	3f                   	(bad)
+  6d:	3f                   	(bad)
+  6e:	3f                   	(bad)
+  6f:	3f                   	(bad)
+  70:	3f                   	(bad)
+  71:	3f                   	(bad)
+  72:	3f                   	(bad)
+  73:	3f                   	(bad)
+  74:	3f                   	(bad)
+  75:	3f                   	(bad)
+  76:	3f                   	(bad)
+  77:	3f                   	(bad)
+  78:	3f                   	(bad)
+  79:	3f                   	(bad)
+  7a:	3f                   	(bad)
+  7b:	3f                   	(bad)
+  7c:	3f                   	(bad)
+
+000000000000007d <int_string_end>:
+	...
+
+000000000000007e <radix>:
+  7e:	02 00                	add    (%rax),%al
+  80:	00 00                	add    %al,(%rax)
+  82:	00 00                	add    %al,(%rax)
+	...
+
+0000000000000086 <int_width>:
+  86:	08 00                	or     %al,(%rax)
+  88:	00 00                	add    %al,(%rax)
+  8a:	00 00                	add    %al,(%rax)
+	...
+
+000000000000008e <char>:
+	...
+
+0000000000000090 <space>:
+  90:	20 00                	and    %al,(%rax)
+
+0000000000000092 <line>:
+  92:	0a 00                	or     (%rax),%al
+
+Disassembly of section .text:
+
+0000000000000000 <_start>:
+   0:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+   7:	00 00 00 
+   a:	e8 ca 00 00 00       	call   d9 <putstring>
+   f:	48 c7 04 25 00 00 00 	movq   $0x10,0x0
+  16:	00 10 00 00 00 
+  1b:	48 c7 04 25 00 00 00 	movq   $0x1,0x0
+  22:	00 01 00 00 00 
+  27:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+  2e:	00 00 00 
+  31:	e8 3c 01 00 00       	call   172 <strint>
+  36:	48 89 c3             	mov    %rax,%rbx
+  39:	b8 00 00 00 00       	mov    $0x0,%eax
+
+000000000000003e <loop0>:
+  3e:	48 c7 04 25 00 00 00 	movq   $0x2,0x0
+  45:	00 02 00 00 00 
+  4a:	48 c7 04 25 00 00 00 	movq   $0x8,0x0
+  51:	00 08 00 00 00 
+  56:	e8 04 01 00 00       	call   15f <putint>
+  5b:	e8 7b 01 00 00       	call   1db <putspace>
+  60:	48 c7 04 25 00 00 00 	movq   $0x10,0x0
+  67:	00 10 00 00 00 
+  6c:	48 c7 04 25 00 00 00 	movq   $0x2,0x0
+  73:	00 02 00 00 00 
+  78:	e8 e2 00 00 00       	call   15f <putint>
+  7d:	e8 59 01 00 00       	call   1db <putspace>
+  82:	48 c7 04 25 00 00 00 	movq   $0xa,0x0
+  89:	00 0a 00 00 00 
+  8e:	48 c7 04 25 00 00 00 	movq   $0x3,0x0
+  95:	00 03 00 00 00 
+  9a:	e8 c0 00 00 00       	call   15f <putint>
+  9f:	3c 20                	cmp    $0x20,%al
+  a1:	72 0e                	jb     b1 <not_char>
+  a3:	3c 7e                	cmp    $0x7e,%al
+  a5:	77 0a                	ja     b1 <not_char>
+  a7:	e8 2f 01 00 00       	call   1db <putspace>
+  ac:	e8 4e 01 00 00       	call   1ff <putchar>
+
+00000000000000b1 <not_char>:
+  b1:	e8 37 01 00 00       	call   1ed <putline>
+  b6:	48 ff c0             	inc    %rax
+  b9:	48 39 d8             	cmp    %rbx,%rax
+  bc:	75 80                	jne    3e <loop0>
+  be:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+  c5:	00 00 00 
+  c8:	e8 0c 00 00 00       	call   d9 <putstring>
+  cd:	b8 3c 00 00 00       	mov    $0x3c,%eax
+  d2:	bf 00 00 00 00       	mov    $0x0,%edi
+  d7:	0f 05                	syscall
+
+00000000000000d9 <putstring>:
+  d9:	50                   	push   %rax
+  da:	53                   	push   %rbx
+  db:	51                   	push   %rcx
+  dc:	52                   	push   %rdx
+  dd:	48 89 c3             	mov    %rax,%rbx
+
+00000000000000e0 <putstring_strlen_start>:
+  e0:	80 3b 00             	cmpb   $0x0,(%rbx)
+  e3:	74 05                	je     ea <putstring_strlen_end>
+  e5:	48 ff c3             	inc    %rbx
+  e8:	eb f6                	jmp    e0 <putstring_strlen_start>
+
+00000000000000ea <putstring_strlen_end>:
+  ea:	48 29 c3             	sub    %rax,%rbx
+  ed:	48 89 da             	mov    %rbx,%rdx
+  f0:	48 89 c6             	mov    %rax,%rsi
+  f3:	bf 01 00 00 00       	mov    $0x1,%edi
+  f8:	b8 01 00 00 00       	mov    $0x1,%eax
+  fd:	0f 05                	syscall
+  ff:	5a                   	pop    %rdx
+ 100:	59                   	pop    %rcx
+ 101:	5b                   	pop    %rbx
+ 102:	58                   	pop    %rax
+ 103:	c3                   	ret
+
+0000000000000104 <intstr>:
+ 104:	48 bb 00 00 00 00 00 	movabs $0x0,%rbx
+ 10b:	00 00 00 
+ 10e:	b9 01 00 00 00       	mov    $0x1,%ecx
+
+0000000000000113 <digits_start>:
+ 113:	ba 00 00 00 00       	mov    $0x0,%edx
+ 118:	48 f7 34 25 00 00 00 	divq   0x0
+ 11f:	00 
+ 120:	48 83 fa 0a          	cmp    $0xa,%rdx
+ 124:	72 02                	jb     128 <decimal_digit>
+ 126:	7d 06                	jge    12e <hexadecimal_digit>
+
+0000000000000128 <decimal_digit>:
+ 128:	48 83 c2 30          	add    $0x30,%rdx
+ 12c:	eb 08                	jmp    136 <save_digit>
+
+000000000000012e <hexadecimal_digit>:
+ 12e:	48 83 ea 0a          	sub    $0xa,%rdx
+ 132:	48 83 c2 41          	add    $0x41,%rdx
+
+0000000000000136 <save_digit>:
+ 136:	88 13                	mov    %dl,(%rbx)
+ 138:	48 83 f8 00          	cmp    $0x0,%rax
+ 13c:	74 08                	je     146 <intstr_end>
+ 13e:	48 ff cb             	dec    %rbx
+ 141:	48 ff c1             	inc    %rcx
+ 144:	eb cd                	jmp    113 <digits_start>
+
+0000000000000146 <intstr_end>:
+ 146:	48 3b 0c 25 00 00 00 	cmp    0x0,%rcx
+ 14d:	00 
+ 14e:	73 0b                	jae    15b <end_zeros>
+ 150:	48 ff cb             	dec    %rbx
+ 153:	c6 03 30             	movb   $0x30,(%rbx)
+ 156:	48 ff c1             	inc    %rcx
+ 159:	eb eb                	jmp    146 <intstr_end>
+
+000000000000015b <end_zeros>:
+ 15b:	48 89 d8             	mov    %rbx,%rax
+ 15e:	c3                   	ret
+
+000000000000015f <putint>:
+ 15f:	50                   	push   %rax
+ 160:	53                   	push   %rbx
+ 161:	51                   	push   %rcx
+ 162:	52                   	push   %rdx
+ 163:	e8 9c ff ff ff       	call   104 <intstr>
+ 168:	e8 6c ff ff ff       	call   d9 <putstring>
+ 16d:	5a                   	pop    %rdx
+ 16e:	59                   	pop    %rcx
+ 16f:	5b                   	pop    %rbx
+ 170:	58                   	pop    %rax
+ 171:	c3                   	ret
+
+0000000000000172 <strint>:
+ 172:	48 89 c3             	mov    %rax,%rbx
+ 175:	b8 00 00 00 00       	mov    $0x0,%eax
+
+000000000000017a <read_strint>:
+ 17a:	b9 00 00 00 00       	mov    $0x0,%ecx
+ 17f:	8a 0b                	mov    (%rbx),%cl
+ 181:	48 ff c3             	inc    %rbx
+ 184:	80 f9 00             	cmp    $0x0,%cl
+ 187:	74 51                	je     1da <strint_end>
+ 189:	80 f9 30             	cmp    $0x30,%cl
+ 18c:	72 0a                	jb     198 <not_digit>
+ 18e:	80 f9 39             	cmp    $0x39,%cl
+ 191:	77 05                	ja     198 <not_digit>
+
+0000000000000193 <is_digit>:
+ 193:	80 e9 30             	sub    $0x30,%cl
+ 196:	eb 26                	jmp    1be <process_char>
+
+0000000000000198 <not_digit>:
+ 198:	80 f9 41             	cmp    $0x41,%cl
+ 19b:	72 0d                	jb     1aa <not_upper>
+ 19d:	80 f9 5a             	cmp    $0x5a,%cl
+ 1a0:	77 08                	ja     1aa <not_upper>
+
+00000000000001a2 <is_upper>:
+ 1a2:	80 e9 41             	sub    $0x41,%cl
+ 1a5:	80 c1 0a             	add    $0xa,%cl
+ 1a8:	eb 14                	jmp    1be <process_char>
+
+00000000000001aa <not_upper>:
+ 1aa:	80 f9 61             	cmp    $0x61,%cl
+ 1ad:	72 0d                	jb     1bc <not_lower>
+ 1af:	80 f9 7a             	cmp    $0x7a,%cl
+ 1b2:	77 08                	ja     1bc <not_lower>
+
+00000000000001b4 <is_lower>:
+ 1b4:	80 e9 61             	sub    $0x61,%cl
+ 1b7:	80 c1 0a             	add    $0xa,%cl
+ 1ba:	eb 02                	jmp    1be <process_char>
+
+00000000000001bc <not_lower>:
+ 1bc:	eb 1c                	jmp    1da <strint_end>
+
+00000000000001be <process_char>:
+ 1be:	48 3b 0c 25 00 00 00 	cmp    0x0,%rcx
+ 1c5:	00 
+ 1c6:	73 12                	jae    1da <strint_end>
+ 1c8:	ba 00 00 00 00       	mov    $0x0,%edx
+ 1cd:	48 f7 24 25 00 00 00 	mulq   0x0
+ 1d4:	00 
+ 1d5:	48 01 c8             	add    %rcx,%rax
+ 1d8:	eb a0                	jmp    17a <read_strint>
+
+00000000000001da <strint_end>:
+ 1da:	c3                   	ret
+
+00000000000001db <putspace>:
+ 1db:	50                   	push   %rax
+ 1dc:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+ 1e3:	00 00 00 
+ 1e6:	e8 ee fe ff ff       	call   d9 <putstring>
+ 1eb:	58                   	pop    %rax
+ 1ec:	c3                   	ret
+
+00000000000001ed <putline>:
+ 1ed:	50                   	push   %rax
+ 1ee:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+ 1f5:	00 00 00 
+ 1f8:	e8 dc fe ff ff       	call   d9 <putstring>
+ 1fd:	58                   	pop    %rax
+ 1fe:	c3                   	ret
+
+00000000000001ff <putchar>:
+ 1ff:	50                   	push   %rax
+ 200:	88 04 25 00 00 00 00 	mov    %al,0x0
+ 207:	48 b8 00 00 00 00 00 	movabs $0x0,%rax
+ 20e:	00 00 00 
+ 211:	e8 c3 fe ff ff       	call   d9 <putstring>
+ 216:	58                   	pop    %rax
+ 217:	c3                   	ret
+
+0000000000000218 <putint_and_space>:
+ 218:	e8 42 ff ff ff       	call   15f <putint>
+ 21d:	e8 b9 ff ff ff       	call   1db <putspace>
+ 222:	c3                   	ret
+
+0000000000000223 <putint_and_line>:
+ 223:	e8 37 ff ff ff       	call   15f <putint>
+ 228:	e8 c0 ff ff ff       	call   1ed <putline>
+ 22d:	c3                   	ret
+
+000000000000022e <putstr_and_line>:
+ 22e:	e8 a6 fe ff ff       	call   d9 <putstring>
+ 233:	e8 b5 ff ff ff       	call   1ed <putline>
+ 238:	c3                   	ret
