@@ -24,7 +24,7 @@ loop0:
 mov ax,prompt
 call putstring
 
-call getline
+call getstring
 call putline
 
 mov ax,string2

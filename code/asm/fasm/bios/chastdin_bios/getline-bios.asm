@@ -42,7 +42,7 @@ call putchar ;replace the last character with space
 mov al,0x08
 call putchar ;move cursor back again with 0x08
 dec bx
-jmp getline_chars 
+jmp getline_chars
 
 getline_end:
 
