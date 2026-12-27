@@ -12,7 +12,7 @@ mov [tok_beg],ax ;move address of input line to [tok_beg]
 add ax,[count]   ;add the count of input line to ax
 mov [tok_end],ax ;move the ending of the line to [tok_end]
 mov ax,[tok_beg]
-ret
+
 ;next, proceed to process the input into tokens
 
 getstrtok_next:

@@ -643,9 +643,12 @@ getline_chars:
 call getchar      ;reads one character and stores in al register
 mov [bx],al       ;mov last character read into buffer
 
+cmp al,0x08 ;check for backspace key
+jz getline_backspace
+
 ;check if this character is in the proper range to be part of the string
 
-cmp al,0x20       ;compare with 0x21 (!=exclamation)
+cmp al,0x20       ;compare with 0x20 (space)
 jb getline_end  ;jump if below to getline_end label
 cmp al,0x7E       ;compare with 0x7E (tilde)
 ja getline_end  ;jump if above to getline_end label
@@ -654,6 +657,15 @@ ja getline_end  ;jump if above to getline_end label
 call putchar        ;print the character that was typed
 inc bx              ;increment address where next byte is stored
 jmp getline_chars ;jump back to start of loop and keep reading
+
+getline_backspace:
+call putchar ;move cursor back by printing 0x08
+mov al,0x20 
+call putchar ;replace the last character with space
+mov al,0x08
+call putchar ;move cursor back again with 0x08
+dec bx
+jmp getline_chars
 
 getline_end:
 
@@ -667,7 +679,9 @@ mov ax,buf ;mov the buffer address to ax for returning the string
 ret
 ```
 
-The getline function is designed to get a line of text from the user and print the characters as they are typed. It does not allow for erasing characters with backspace, however, because I designed it as a quick test of input and it is not very advanced.
+The getline function is designed to get a line of text from the user and print the characters as they are typed. It also allows for erasing characters with backspace. If you check the code, you will see that the hex code 0x08 is used to check for the backspace key.
+
+But how did I know that 0x08 was the key for backspace? I used the programs from chapter 3 to test what codes I got for each key I pressed on my keyboard. The true purpose of the character input program was not just to show you how to read keyboard input, it also doubles as my test program if I need to account for special keys in future programs I write.
 
 The following program will include all 3 of the previous function files as well as the functions included in chapters 1 through 3.
 
@@ -806,3 +820,217 @@ But we don't have a filesystem. That is okay because this is a toy OS for playin
 If you look at the boot loader, you will see that I requested the interrupt to load 31 sectors. Technically the program only has one additional sector to load in this program because it is less that 1024 bytes(a kilobyte).
 
 If you do the math, 31 times 512 bytes is 15872. If we also count the boot sector of the first 512 bytes, we have a total program limit of 32 times 512 or 16384 bytes. That means 16 kilobytes of code and data we can add into this program. I don't expect it to get bigger than that, but it would even be safe to add more sectors and still fit within the 64 kilobyte memory limit.
+
+# Chapter 5: String Tokens
+
+In chapter 4, I showed you BIOS compatible functions for getting a line of text from the keyboard and also converting it into numbers with the strint function.
+
+This chapter deals with something a little bit complex but one that is important enough that all operating systems must handle at some point. Splitting a string of text into smaller substrings or "tokens" is a common operation that needs to be done when a user wants to enter multiple words of text onto one line and then process each separately.
+
+In this chapter, I provide a "getstrtok" function for getting tokenized strings from the keyboard and also finding the length of each substring with my own variation on the "strlen" function that normally exists in C, but is written in pure Assembly this time.
+
+## getstrtok.asm
+
+```
+getstrtok:
+
+;test if there is an input string available
+;if not, we get a line from the keyboard
+cmp word[tok_beg],0
+jz getstrtok_getline
+jmp getstrtok_next
+
+getstrtok_getline:
+call getline
+mov [tok_beg],ax ;move address of input line to [tok_beg]
+add ax,[count]   ;add the count of input line to ax
+mov [tok_end],ax ;move the ending of the line to [tok_end]
+mov ax,[tok_beg]
+
+;next, proceed to process the input into tokens
+
+getstrtok_next:
+mov bx,[tok_beg] ;index token with bx register
+
+getstrtok_next_loop:
+
+mov al,[bx]    ;load al with the character here
+
+cmp al,0x00      ;compare with 0x00 (zero)
+jz tok_end_zero  ;jump if above to getstring_end label
+cmp al,0x20      ;compare with 0x20 (space)
+jz tok_end_space ;jump if below to getstring_end label
+
+;if neither jump happened, keep looking for delimiter
+inc bx              ;increment address where next byte is stored
+jmp getstrtok_next_loop ;jump back to start of loop and keep reading
+
+tok_end_zero:
+mov ax,[tok_beg]
+mov word[tok_beg],0 ;set token beginning address to zero
+ret
+
+tok_end_space:
+mov byte[bx],0 ;end this string token with zero
+mov ax,[tok_beg]
+inc bx
+mov [tok_beg],bx
+ret
+
+tok_beg dw 0 ;beginning address of current token
+tok_end dw 0 ;ending address of all tokens
+```
+
+The beauty of the getstrtok function is that it automatically calls getline to get another line from the keyboard only when we run out of the tokens from the previous line. Part of the reason it works so well is because of the predictability of the getline function that I introduced in chapter 4. The getline function will only return strings that contain printable characters, spaces, and the final terminating zero.
+
+The getstrtok function simply scans for the next space or zero character. If it is a space, it is changed to a zero and returned. Then the tok_beg address is changed to the place one byte after this terminator.
+
+But if the final character was already zero, we change the tok_beg address to zero so that the next time getstrtok is called, it will detect that it needs to call getline again for more input.
+
+## strlen.asm
+
+```
+strlen:
+
+push bx
+mov bx,ax       ;copy ax to bx. bx will be used as index to the string
+
+strlen_start:   ;this loop finds the length of the string
+
+cmp byte[bx],0  ;compare byte at address bx with 0
+jz strlen_end   ;if comparison was zero, jump to loop end
+inc bx
+jmp strlen_start
+
+strlen_end:
+sub bx,ax       ;subtract start pointer from current pointer to get length of string
+mov ax,bx       ;copy the string length back to ax
+pop bx
+
+ret
+```
+
+The strlen function is used to find the length of the most recently found string token. In the main program below
+
+## main.asm
+
+```
+org 0x7C00
+
+main:
+
+;ChasteOS Boot Loader
+mov bx,0x7E00 ; Memory offset to which kernel will be loaded
+mov ah,0x02   ; Bios Read Sector Function
+mov al,31     ; No. of sectors to read(512 bytes per sector)
+mov ch,0x00   ; Select Cylinder 0 from harddisk
+mov dh,0x00   ; Select head 0 from hard disk
+mov cl,0x02   ; Start Reading from Second sector(Sector just after boot sector)
+int 0x13      ; Bios Interrupt Relating to Disk functions
+
+mov ax,ostitle
+call putstring
+
+mov ax,string0
+call putstring
+mov ax,string1
+call putstring
+
+mov word[radix],10    ;choose radix for integer output!
+mov word[int_width],1 ;minimum width of digits
+
+loop0:
+
+mov ax,prompt
+call putstring
+
+call getstrtok
+mov si,ax
+call putline
+
+mov ax,string2
+call putstring
+mov ax,si
+call putstring
+call putline
+
+mov ax,string3
+call putstring
+mov ax,si
+call strlen
+call putint
+call putline
+
+;test the string for a valid number
+mov ax,si
+call strint
+cmp byte[strint_error],0
+jnz loop0 ;restart the loop and ignore on error
+mov bx,ax ;otherwise, save it in bx temporarily
+
+;if there was no error in strint function
+;print the number returned from it
+mov ax,string4
+call putstring
+mov ax,bx
+call putint
+call putline
+
+jmp loop0
+
+ostitle db 'Chaste Operating System',0xD,0xA,0
+string0 db 'BIOS String Tokenizer Program',0xD,0xA,0
+string1 db 'Enter a line of text to be split into tokens:',0xD,0xA,0
+string2 db 'string: ',0
+string3 db 'length: ',0
+string4 db 'strint: ',0
+prompt  db '->',0
+
+;output and conversion related functions
+;each function is in a separate file
+include 'putstring-bios.asm'
+include 'intstr.asm'
+include 'putint.asm'
+include 'putline.asm'
+include 'putchar.asm'
+include 'putspace.asm'
+include 'strint.asm'
+
+db 510-($-$$) dup 0 ;same as -> times 510-($-$$) db 0
+dw 0xAA55 ;mark disk as boot sector
+
+;These header files are included after the bootloader!
+include 'getchar-bios.asm'
+include 'getline-bios.asm'
+
+;these functions are new for chapter 5
+include 'getstrtok.asm'
+include 'strlen.asm'
+```
+
+## Chapter 5 example input and output
+
+```
+Booting from Hard Disk...
+Chaste Operating System
+BIOS String Tokenizer Program
+Enter a line of text to be split into tokens:
+->My Little Pony Friendship is Magic
+string: My
+length: 2
+->
+string: Little
+length: 6
+->
+string: Pony
+length: 4
+->
+string: Friendship
+length: 10
+->
+string: is
+length: 2
+->
+string: Magic
+length: 5
+```

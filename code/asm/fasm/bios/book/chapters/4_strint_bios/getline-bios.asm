@@ -20,9 +20,12 @@ getline_chars:
 call getchar      ;reads one character and stores in al register
 mov [bx],al       ;mov last character read into buffer
 
+cmp al,0x08 ;check for backspace key
+jz getline_backspace
+
 ;check if this character is in the proper range to be part of the string
 
-cmp al,0x20       ;compare with 0x21 (!=exclamation)
+cmp al,0x20       ;compare with 0x20 (space)
 jb getline_end  ;jump if below to getline_end label
 cmp al,0x7E       ;compare with 0x7E (tilde)
 ja getline_end  ;jump if above to getline_end label
@@ -31,6 +34,15 @@ ja getline_end  ;jump if above to getline_end label
 call putchar        ;print the character that was typed
 inc bx              ;increment address where next byte is stored
 jmp getline_chars ;jump back to start of loop and keep reading
+
+getline_backspace:
+call putchar ;move cursor back by printing 0x08
+mov al,0x20 
+call putchar ;replace the last character with space
+mov al,0x08
+call putchar ;move cursor back again with 0x08
+dec bx
+jmp getline_chars
 
 getline_end:
 
