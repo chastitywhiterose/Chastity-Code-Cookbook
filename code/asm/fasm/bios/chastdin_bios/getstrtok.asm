@@ -11,7 +11,7 @@ call getline
 mov [tok_beg],ax ;move address of input line to [tok_beg]
 add ax,[count]   ;add the count of input line to ax
 mov [tok_end],ax ;move the ending of the line to [tok_end]
-ret
+
 ;next, proceed to process the input into tokens
 
 getstrtok_next:
@@ -30,14 +30,13 @@ jmp getstrtok_next ;jump back to start of loop and keep reading
 tok_end_zero:
 mov ax,[tok_beg]
 mov word[tok_beg],0 ;set token beginning address to zero
+ret
 
 tok_end_space:
 mov byte[bx],0 ;end this string token with zero
 mov ax,[tok_beg]
-
-getstrtok_need_input:
-
-
+inc bx
+mov [tok_beg],bx
 ret
 
 tok_beg dw 0 ;beginning address of current token
