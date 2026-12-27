@@ -24,7 +24,7 @@ loop0:
 mov ax,prompt
 call putstring
 
-call getline
+call getstrtok
 call putline
 
 mov ax,string2
@@ -81,3 +81,4 @@ dw 0xAA55 ;mark disk as boot sector
 include 'getchar-bios.asm'
 include 'getline-bios.asm'
 include 'getstring-bios.asm'
+include 'getstrtok.asm'
