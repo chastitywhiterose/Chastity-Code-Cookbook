@@ -25,7 +25,7 @@ jz getline_backspace
 
 ;check if this character is in the proper range to be part of the string
 
-cmp al,0x20       ;compare with 0x21 (!=exclamation)
+cmp al,0x20       ;compare with 0x20 (space)
 jb getline_end  ;jump if below to getline_end label
 cmp al,0x7E       ;compare with 0x7E (tilde)
 ja getline_end  ;jump if above to getline_end label
