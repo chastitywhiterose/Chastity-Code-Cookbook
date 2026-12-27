@@ -910,7 +910,7 @@ pop bx
 ret
 ```
 
-The strlen function is used to find the length of the most recently found string token. In the main program below
+The strlen function is used to find the length of the most recently found string token. In the main program below, you will see it used in order to print the number of characters in each token.
 
 ## main.asm
 
@@ -1008,6 +1008,10 @@ include 'getstrtok.asm'
 include 'strlen.asm'
 ```
 
+The main program for this chapter was slightly modified from the chapter 4 main program with the two new functions added and the "call getline" being changed to "call getstrtok" in the main loop.
+
+To see it in action, consider the following example output from my test run of the program.
+
 ## Chapter 5 example input and output
 
 ```
@@ -1034,3 +1038,11 @@ length: 2
 string: Magic
 length: 5
 ```
+
+## Why do we need tokens?
+
+You might wonder why we need to tokenize strings at all. The main use of this is when you need to run a program from an operating system and give it arguments to change the behavior of the program.
+
+If you are a C programmer running under an existing operating system like Linux, Windows, or DOS, the operating system takes care of this for you through variables traditionally called argc and argv. Since the programs in this book only use BIOS functions and there is no file system, this is slightly less useful.
+
+But you will understand why I went to the trouble of this when I introduce my calculator program in a future chapter.
