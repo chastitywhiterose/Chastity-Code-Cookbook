@@ -25,22 +25,24 @@ mov ax,prompt
 call putstring
 
 call getstrtok
+mov si,ax
 call putline
 
 mov ax,string2
 call putstring
-mov ax,buf
+mov ax,si
 call putstring
 call putline
 
 mov ax,string3
 call putstring
-mov ax,[count]
+mov ax,si
+call strlen
 call putint
 call putline
 
 ;test the string for a valid number
-mov ax,buf
+mov ax,si
 call strint
 cmp byte[strint_error],0
 jnz loop0 ;restart the loop and ignore on error
@@ -82,3 +84,6 @@ include 'getchar-bios.asm'
 include 'getline-bios.asm'
 include 'getstring-bios.asm'
 include 'getstrtok.asm'
+
+include 'strlen.asm'
+include 'strcmp.asm'
