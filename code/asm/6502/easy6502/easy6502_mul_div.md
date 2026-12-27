@@ -146,3 +146,13 @@ LDY $11 ;copy remainder to Y
 ```
 
 # Rationale
+
+You might wonder why I went to the trouble to create these multiplication and division algorithms. As it turns out, there are no multiply and divide instructions on the 6502. This is very much like certain brands of RISC-V.
+
+More importantly, the 6502 is often credited for being an ancestor of modern RISC machines because it has a lot less instructions than an Intel or Z80 machine from the same era.
+
+The 6502 was used in the Nintendo Entertainment System and is used today by hobbyists to make homebrew ROMs that work on NES emulators. I haven't gotten that far yet but I am learning all the math for 6502 Assembly so that if I succeed, I will port over chastelib for some small demos.
+
+Learning 6502 has been a particular joy because of how limited it is compared to the Intel language I am used to. All registers and math only works on 8-bits at a time but this does not limit the wonderful games that were made for the NES. Challenging myself through extreme hardware limitations is the same fun I had when DOS programming in the original Assembly Arithmetic Algorithms for DOS.
+
+<https://www.projectqpub.com/books/assembly-arithmetic-algorithms>
