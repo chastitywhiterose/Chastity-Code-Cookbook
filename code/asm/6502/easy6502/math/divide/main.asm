@@ -1,10 +1,11 @@
-;Fake Multiplication for the 6502 Processor
+;Fake Division for the 6502 Processor
 
 ;load and store two numbers to be multiplied into
 ;addresses 0 and 1
 
 LDA #$40 ;first number (num0) dividend
 STA $00
+STA $FF  ;store a backup copy of divident
 LDA #$0A ;second number (num1) divisor
 STA $01
 
@@ -67,13 +68,18 @@ fake_div_sub_loop_end:
 ;mov edi,eax ;copy quotient to edi
 ;mov esi,ebx ;copy remainder to esi
 
-LDA $00 ;copy original dividend to A
+LDA $FF ;copy original dividend to A
 LDX $10 ;copy quotient to X
 LDY $11 ;copy remainder to Y
 
+;In my test case, I have confirmed the division is correct
+;dividend #$40 is 64 decimal
+;divisor #$0A is 10 decimal
+;X result is quotient of 6
+;Y result is remainder of 4
 
-;Result in A register should be hex 2A which is 42 decimal
-;42 is 6 times 7 and is the answer to the universe
+;I also tried changing the numbers to several other things
+;and results were always correct for an unsigned division
 
 ;This is a 6502 source file for Easy6502 by skilldrick
 ;https://skilldrick.github.io/easy6502/
