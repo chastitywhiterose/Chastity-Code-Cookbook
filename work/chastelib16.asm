@@ -53,7 +53,7 @@ ret ;this is the end of the putstring function return to calling location
 ; This is the location in memory where digits are written to by the intstr function
 ; The string of bytes and settings such as the radix and width are global variables defined below.
 
-int_string db 16 dup '?' ;reserve bytes for characters string for 16-bit binary integer
+int_string db 16 dup ('?') ;reserve bytes for characters string for 16-bit binary integer
 
 int_string_end db 0 ;zero byte terminator for the integer string
 
@@ -210,7 +210,7 @@ cmp cx,[radix] ;compare char with radix
 jnb strint_end_error ;if this value is above or equal to radix, it is too high despite being a valid digit/alpha
 
 mov dx,0 ;zero dx because it is used in mul sometimes
-mul word [radix]    ;mul ax with radix
+mul word [radix]     ;mul ax with radix
 add ax,cx
 
 jmp read_strint ;jump back and continue the loop if nothing has exited it
@@ -250,7 +250,7 @@ ret
 
 ;a function for printing a single character that is the value of al
 
-char: db 0,0
+char db 0,0
 
 putchar:
 push ax

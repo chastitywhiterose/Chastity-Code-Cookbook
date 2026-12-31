@@ -25,7 +25,7 @@ mov bx,ax                  ;copy ax to bx to be used as index to the string
 
 putstring_strlen_start:    ;this loop finds the length of the string as part of the putstring function
 
-cmp byte ptr[bx], 0             ;compare this byte with 0
+cmp byte ptr[bx], 0        ;compare this byte with 0
 jz putstring_strlen_end    ;if comparison was zero, jump to loop end because we have found the length
 inc bx
 jmp putstring_strlen_start ;jump to the start of the loop and keep trying until we find a zero
@@ -210,7 +210,7 @@ cmp cx,[radix] ;compare char with radix
 jnb strint_end_error ;if this value is above or equal to radix, it is too high despite being a valid digit/alpha
 
 mov dx,0 ;zero dx because it is used in mul sometimes
-mul word ptr[radix]    ;mul ax with radix
+mul word ptr[radix]  ;mul ax with radix
 add ax,cx
 
 jmp read_strint ;jump back and continue the loop if nothing has exited it
